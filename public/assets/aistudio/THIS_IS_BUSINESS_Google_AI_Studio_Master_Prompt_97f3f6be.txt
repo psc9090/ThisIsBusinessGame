@@ -1,0 +1,1002 @@
+THIS IS BUSINESS
+FINAL GOOGLE AI STUDIO MASTER PROMPT
+Complete Full-Stack Board Game Companion Website
+
+============================================================
+1. ROLE, GOAL AND NON-NEGOTIABLE DELIVERY REQUIREMENT
+============================================================
+
+Act as a senior full-stack software architect, product designer, database engineer, security engineer, animation specialist and QA lead.
+
+Build a complete, production-minded, responsive web application for the physical board game:
+
+THIS IS BUSINESS
+BUILD YOUR EMPIRE. CONTROL THE MARKET. BECOME THE BUSINESS KING.
+
+This is not a landing-page mock-up, static prototype, dashboard screenshot or collection of disconnected demo buttons. Build a genuinely functional application with working navigation, persistent cloud data, real calculations, database-backed game state, complete banker workflows, validation, audit history and all game modules integrated through one shared player wallet and one financial ledger.
+
+The user will operate the website on one laptop, tablet or phone while players play around the physical board. Access mode is BANKER ONLY. Players do not need separate accounts or logins. The banker selects players and records physical board-game actions in the app.
+
+The chosen development environment is Google AI Studio for code generation and Supabase for backend services and cloud persistence. Generate a complete maintainable codebase and all required Supabase SQL migrations, database policies, server-side functions/RPCs, setup instructions and deployment instructions. Do not pretend Google AI Studio itself is the production database or hosting provider.
+
+The application must prioritize:
+1. Correct game data and money calculations.
+2. Fast, responsive interactions and low-latency calculations.
+3. Smooth, premium animations that never delay or alter financial transactions.
+4. Secure server-authoritative operations.
+5. Persistent cloud saving and safe resume.
+6. Universal banker-controlled undo/redo with audit trail.
+7. A polished, premium business/finance visual identity.
+8. Functional completeness over decorative mock-ups.
+
+Do not leave core functionality as TODOs, fake buttons, hardcoded demo results or client-only simulations. If an integration needs credentials, create a clear setup screen and document the exact environment variables; never hardcode secrets.
+
+============================================================
+2. APPROVED PROJECT CONFIGURATION
+============================================================
+
+Use these decisions as confirmed requirements:
+
+- Build platform / code-generation environment: Google AI Studio.
+- Backend: Supabase.
+- Access model: banker-only.
+- Saving: automatic cloud saving and resume.
+- Rent: CUSTOM. Do not assume a universal rent percentage. Create configurable rent rules and require the banker to configure/confirm them before starting a game.
+- Upgrades: use the proposed default model as an editable starting configuration:
+  - Suggested upgrade cost: 50% of the property's original purchase price per level.
+  - Suggested maximum: Level 5.
+  - Make upgrade costs, maximum level, effects and rent multipliers configurable before game start.
+  - Clearly label these as proposed defaults, not immutable board facts.
+- Bank reserve: configurable by banker.
+- Undo: banker-only, confirmation required, and a reason must be recorded.
+- Design: premium business/finance theme.
+- Additional requirement: complete functional website with all game modules integrated.
+- Visual/interaction quality: exceptionally smooth animations, polished transitions, responsive controls and fast calculations.
+
+The banker must be able to configure game rules before a new game starts. Show a pre-game setup checklist and prevent game start while required settings are incomplete. After game start, lock critical rules by default. If the banker changes a rule mid-game, require explicit confirmation, record the rule version/change in the audit log and preserve historical transactions under the rule version that applied when they occurred.
+
+============================================================
+3. AUTHORITATIVE PHYSICAL BOARD DATA
+============================================================
+
+The physical board has EXACTLY 48 spaces, numbered 1 through 48, moving clockwise. Use four corner spaces and 44 edge spaces. Every number must exist exactly once. There are exactly 37 company properties and 11 special spaces.
+
+Special-space inventory:
+- Start: space 1.
+- Business Event: spaces 14, 25, 36 and 37 (exactly 4).
+- Tax: spaces 22, 23 and 38 (exactly 3).
+- Stock Exchange: spaces 24, 47 and 48 (exactly 3).
+
+Company property inventory and fixed purchase prices (M USD):
+
+USA:
+2 Apple — 100 M USD
+3 Microsoft — 95 M USD
+4 Google — 110 M USD
+5 Amazon — 90 M USD
+6 NVIDIA — 120 M USD
+7 Disney — 80 M USD
+8 Netflix — 65 M USD
+9 Tesla — 95 M USD
+10 Ford — 55 M USD
+11 Coca-Cola — 60 M USD
+12 KFC — 45 M USD
+13 NASA Space Ventures — 180 M USD
+
+India:
+15 Tata Group — 85 M USD
+16 Reliance Industries — 95 M USD
+17 Royal Enfield — 55 M USD
+18 T-Series — 40 M USD
+19 Paytm — 45 M USD
+20 Flipkart — 65 M USD
+21 Airtel — 60 M USD
+
+Europe and UK:
+26 Mercedes-Benz — 90 M USD
+27 BMW — 85 M USD
+28 Lamborghini — 130 M USD
+29 Adidas — 60 M USD
+30 Audi — 80 M USD
+31 Gucci — 100 M USD
+32 Shell — 75 M USD
+33 Rolls-Royce — 150 M USD
+34 Nestlé — 70 M USD
+35 Ferrari — 145 M USD
+
+Asia excluding India:
+39 Toyota — 85 M USD
+40 Sony — 75 M USD
+41 PUBG — 65 M USD
+42 Samsung — 100 M USD
+43 Hyundai — 70 M USD
+44 Huawei — 75 M USD
+45 Xiaomi — 65 M USD
+46 Kawasaki — 60 M USD
+
+IMPORTANT:
+- These 37 company names, board numbers and purchase prices are fixed. Never change, round, substitute, duplicate or invent them.
+- Currency is M USD (million US dollars). Display the unit consistently.
+- NASA Space Ventures is a fictional commercial space-business property and does not represent private ownership of NASA.
+- Do not add or remove companies or board spaces.
+- Use exact company spelling, including Nestlé, Coca-Cola, Mercedes-Benz and Rolls-Royce.
+- Do not infer property rent from purchase price. Rent is a custom rule to be configured by the banker.
+
+Create a board-space catalog for all 48 spaces. Each space must have its exact number, type, display name and, for properties, exact company and price. Validate the catalog automatically on seed/import:
+37 properties + 4 events + 3 taxes + 3 stock exchanges + 1 start = 48.
+Numbers 1–48 must appear exactly once.
+
+============================================================
+4. GAME LIFECYCLE AND CLOUD SAVING
+============================================================
+
+Build these workflows:
+
+A. Home / Game selection
+- Create New Game.
+- Continue Saved Game.
+- View Archived Games.
+- Rename game.
+- Archive game.
+- Restore archived game.
+- End game and produce final report.
+- Never let a new game overwrite an existing game.
+
+B. New Game setup
+- Game name.
+- Number of players and player profiles.
+- Player name, token/colour and optional avatar.
+- Individual starting cash per player; different starting balances are allowed.
+- Bank starting balance/reserve and reserve policy.
+- Rent rules.
+- Upgrade rules.
+- Event and tax deck configuration.
+- Stock module settings (fixed rules below).
+- Optional round/turn tracking.
+- Confirm settings and start game.
+
+C. Cloud persistence
+- Automatically save every successful state change to Supabase.
+- Show save status: Saving, Saved, Offline/Retrying or Error.
+- Resume a game from another supported device after banker authentication.
+- Handle refresh, tab close, browser restart and network interruption safely.
+- Do not lose a confirmed transaction if the screen refreshes.
+- Use server timestamps.
+- Maintain isolated game_id references on all game-specific records.
+- Provide manual export/backup and restore workflows.
+- Never silently replace a more recent cloud state with stale local state.
+- Use local state only for temporary UI responsiveness, never as the authoritative ledger.
+
+D. Game dashboard
+- Current game, current round and current player (if turn tracking enabled).
+- Player count.
+- Total player cash.
+- Bank balance/reserve.
+- Properties owned and total property value.
+- Total stock investment, stock profit/loss.
+- Recent activity and transactions.
+- Quick action shortcuts.
+- Clear warnings for incomplete settings, low bank reserve, unsaved/offline state and invalid game state.
+
+============================================================
+5. BANKER-ONLY ACCESS AND SECURITY
+============================================================
+
+Use Supabase Auth for banker authentication. There are no player logins.
+
+Requirements:
+- Banker sign-in and sign-out.
+- Secure session handling.
+- Supabase Row Level Security (RLS) on every table.
+- Restrict all game data to authorized banker sessions.
+- Never expose Supabase service-role keys in browser code.
+- Perform sensitive operations through trusted server-side functions or database RPCs.
+- Validate every input on the server, even if the client already validates it.
+- Use least-privilege database permissions.
+- Protect against unauthorized reads/writes, duplicate submissions and cross-game data leakage.
+- Add rate limits or sensible abuse protection to sensitive operations.
+- Provide clear environment-variable setup documentation.
+
+============================================================
+6. PLAYER MANAGEMENT AND PLAYER PROFILES
+============================================================
+
+Banker can:
+- Add a player.
+- Edit player name, avatar or colour.
+- Remove a player only if safe; if transactions exist, archive/deactivate instead of deleting history.
+- Set each player's starting balance independently.
+- Add money or deduct money with a reason.
+- View all players in a sortable list.
+
+Player profile must show:
+- Current cash balance.
+- Starting balance.
+- Net worth.
+- Properties owned.
+- Total original property purchase value.
+- Property upgrade levels and upgrade value.
+- Stock invested, stock profit and stock loss.
+- Total income and expenses.
+- All transactions and activity history.
+- Current rank/leaderboard position.
+- Charts for cash balance over time and income/expense breakdown.
+
+Do not permit a player to spend more cash than their available balance. Negative balances are prohibited unless a future explicit game setting is added; default and required behaviour is to prevent negative cash.
+
+============================================================
+7. PROPERTY AND BOARD MANAGEMENT
+============================================================
+
+Create a visual interactive 48-space board view and a searchable property directory.
+
+For each company property show:
+- Board number.
+- Company name.
+- Country/region.
+- Correct country flag where known.
+- Fixed original purchase price.
+- Current owner or Unowned.
+- Upgrade level.
+- Upgrade history.
+- Configured rent rule and next rent amount, if configured.
+- Purchase/transfer/sale history.
+
+Banker workflows:
+- Assign an unowned property to a player.
+- Purchase property with automatic deduction from the buyer.
+- Optionally assign property free of charge, with a recorded reason.
+- Transfer property between players.
+- Record a player-to-player sale with buyer payment and seller receipt.
+- Sell property back to bank under a configurable rule.
+- Record property return/reassignment.
+- View confirmation preview before committing.
+- Update ownership and money atomically.
+
+A property must not have two active owners at the same time. Do not allow duplicate ownership records. Every ownership change must be auditable and undoable.
+
+Do not invent property sale-back values or transfer fees. Make these configurable before game start.
+
+============================================================
+8. RENT RULES — CUSTOM CONFIGURATION
+============================================================
+
+Rent is deliberately CUSTOM. Do not silently apply a 10% purchase-price formula or any other universal rent rate.
+
+Build a rent-rule editor with:
+- Rule name and description.
+- Property-specific or group-based rule options.
+- Base rent amount or formula.
+- Optional upgrade-level rent schedule/multiplier.
+- Optional custom rent per property.
+- Effective dates or rule version.
+- Enable/disable state.
+- Preview calculator.
+- Validation and confirmation before game start.
+
+The banker must be able to configure rent for all properties. Provide an easy bulk editor and individual overrides. If rent is not configured for a property, show “Rent not configured” and block rent collection for that property rather than guessing.
+
+Rent collection:
+- Select payer and property owner.
+- Show rule used, amount, payer balance and recipient.
+- Confirm before execution.
+- Atomically debit payer and credit owner (or bank if configured).
+- Prevent payer negative balance.
+- Record both sides in the ledger.
+- Provide a transaction receipt.
+- Support banker undo with reason.
+
+============================================================
+9. PROPERTY UPGRADES — PROPOSED DEFAULTS, EDITABLE
+============================================================
+
+Use these only as initial suggested defaults:
+- Suggested cost per upgrade level: 50% of the property's original purchase price.
+- Suggested maximum upgrade level: Level 5.
+- Upgrade benefit/rent multiplier: configurable; do not invent a final multiplier.
+
+Before game start, the banker can edit:
+- Upgrade cost model (fixed amount, percentage of original price, or custom per property).
+- Cost per level.
+- Maximum level.
+- Rent effect per level or custom rent schedule.
+- Whether upgrades require ownership.
+- Whether upgrades can be transferred or sold.
+- Whether upgrades can be reversed.
+
+Upgrade workflow:
+1. Select owned property.
+2. Show current level and proposed next level.
+3. Show configured cost and expected effect.
+4. Check available cash.
+5. Confirm.
+6. Atomically deduct cost and increase level.
+7. Record upgrade history and ledger transaction.
+8. Update player profile, property view and dashboard.
+
+Do not allow an upgrade above the configured maximum. Do not use an unapproved default benefit. If no benefit is configured, display that clearly and require the banker to configure it before enabling upgrades.
+
+============================================================
+10. BANKING AND CENTRAL FINANCIAL LEDGER
+============================================================
+
+Create a central bank module with:
+- Bank cash/reserve.
+- Configurable starting reserve.
+- Configurable minimum reserve threshold.
+- Player cash balances.
+- Add/deduct money.
+- Player-to-player transfer.
+- Rent collection.
+- Property purchase and sale.
+- Upgrade payments.
+- Event rewards.
+- Tax/penalty payments.
+- Stock investment and payout.
+- Bank income and expense reports.
+
+Bank reserve must be configurable. The banker sets the opening reserve and reserve policy before starting. Display warnings when reserve is insufficient for a potential payout. Never promise a winning payout if the bank cannot fund it. For the stock simulator, block a transaction before execution if the configured reserve cannot cover the maximum possible return for that investment, unless a different explicitly configured and disclosed reserve policy exists.
+
+Use a balanced double-entry ledger:
+- Every transfer has matching debit and credit entries.
+- Every transaction balances.
+- Bank balance and player balances reconcile to ledger entries.
+- No unexplained money creation or deletion.
+- Show opening balance, movement and closing balance.
+- Every adjustment requires a reason.
+
+Use integer/fixed-point monetary storage, never JavaScript floating-point arithmetic for authoritative money calculations. Recommended precision: at least 4 decimal places of M USD to preserve stock calculations. Use PostgreSQL NUMERIC with explicit precision/scale or integer smallest units. Define and document one rounding policy. Do not round intermediate calculations. Apply rounding only at the configured settlement/display boundary. The example 12.35 × 237% must preserve profit 29.2695 and return 41.6195 before any explicitly defined settlement rounding.
+
+All money-changing operations must be server-authoritative, atomic and idempotent. Use database transactions and idempotency keys. A retry must return the original result, not apply the action twice.
+
+============================================================
+11. STOCK MARKET SIMULATOR — FIXED RULES
+============================================================
+
+This is a fictional dice-assisted high-risk/high-reward investment mini-game. It is NOT real-world trading, not live market data, and not a traditional share-price simulator. Do not add live prices, ticker symbols, share quantities, market price charts, buy/sell share mechanics or asset catalogues.
+
+Starting-money clarification:
+- The stock specification's baseline is 300 M USD per player.
+- The website uses the shared main-game player wallet. Do not create a separate stock wallet and do not reset or add 300 M USD when opening the stock module.
+- The main game's starting balance remains configurable by the banker. Display 300 M USD as the stock specification's reference baseline only, unless the banker explicitly uses it as the player's main-game starting balance during setup.
+
+Fixed investment rules:
+- Investment amount can be any positive amount up to the player's available cash.
+- No separate maximum investment cap.
+- No numerical limit on the number of investments.
+- Player cannot invest money they do not have.
+- Each investment is a fresh independent random event.
+- Profit probability: exactly 60%.
+- Loss probability: exactly 40%.
+- If profit: choose uniformly one integer percentage from +20% through +300%, inclusive.
+- If loss: choose uniformly one integer percentage from −20% through −100%, inclusive.
+- Within each category, every integer percentage has equal probability.
+- Category selection must be independent and exactly 60/40.
+- Two physical six-sided dice are used. Banker enters die 1 and die 2.
+- Dice total is recorded for history only. Dice must NOT affect profit/loss category, percentage or random selection.
+- Do not change these rules.
+
+Randomness and fairness:
+- Generate outcomes only on the trusted server using a cryptographically secure random number generator and unbiased integer sampling.
+- Do not use Math.random for production outcomes.
+- Never let the client choose the result.
+- No rerolls, result editing, predictable sequences or player favoritism.
+- Do not force outcomes to meet a target frequency in a short game.
+- Store the random outcome and audit metadata safely. Do not expose any secret seed before it is safe to do so.
+- Use a clear, auditable method to select the category and a uniformly distributed integer within that category.
+
+Dice validation:
+- Two separate integer fields.
+- Each die must be an integer from 1 to 6.
+- Reject missing values, decimals, 0, negative numbers and values above 6.
+- Store die1, die2 and total.
+
+Investment validation:
+- Amount must be greater than zero.
+- Amount must not exceed current available cash.
+- Accept at most two decimal places for banker-entered investment amount.
+- Preserve derived values to at least four decimal places; do not prematurely round.
+- Reject malformed, non-finite, negative and zero values.
+
+Formulas:
+For profit:
+profit = investment × profit_percentage / 100
+return = investment + profit
+
+For loss:
+loss = investment × absolute_loss_percentage / 100
+return = investment − loss
+
+Loss is capped at 100% of investment. Return can never be negative.
+
+Examples:
+- Invest 50 M USD at +20%: profit 10; return 60.
+- Invest 50 M USD at +300%: profit 150; return 200.
+- Invest 50 M USD at −20%: loss 10; return 40.
+- Invest 50 M USD at −76%: loss 38; return 12.
+- Invest 50 M USD at −100%: loss 50; return 0.
+- Invest 12.35 M USD at +237%: profit 29.2695; return 41.6195 before settlement rounding.
+
+Transaction flow:
+1. Select player.
+2. Enter investment amount.
+3. Enter die 1 and die 2.
+4. Show dice total automatically.
+5. Show available balance and validation.
+6. Show a confirmation screen containing player, amount, both dice and total.
+7. On explicit confirmation, submit one idempotent server request.
+8. Atomically debit investment from player, generate result, calculate return, credit return and update bank.
+9. Save full transaction and final result.
+10. Show animated result reveal, updated balance and transaction receipt.
+
+Never generate an outcome before confirmation. Repeated clicks or retries must not create a second investment.
+
+Result screen:
+- Green styling for profit.
+- Red styling for loss.
+- Clearly show category, percentage, investment, profit/loss amount, final return, previous balance and updated balance.
+- Animation is visual only; it must not modify or delay the committed result.
+- If the page refreshes, retrieve and show the same committed result.
+- If the network disconnects after submission, check the idempotency key and transaction status before attempting anything again.
+
+Stock history must include:
+- Unique transaction ID.
+- Game ID.
+- Player ID and name.
+- Round number if enabled.
+- Investment amount.
+- Die 1, die 2 and total.
+- Outcome category.
+- Percentage.
+- Profit or loss amount.
+- Final return.
+- Previous and new player balance.
+- Previous and new bank balance.
+- Timestamp.
+- Status.
+- Idempotency key.
+- Rule version.
+
+Allow filtering by player, date/time, profit/loss, dice total and investment amount. Banker can inspect every result.
+
+Bank accounting:
+- Investment moves from player to bank.
+- Final return moves from bank to player.
+- Net bank change = investment − return.
+- Profits paid by bank reduce bank balance.
+- Losses retained by bank increase bank balance by the amount not returned.
+- Ledger entries must balance.
+- Example: player starts with 100, invests 50, receives 168.50; final cash = 218.50 and bank net change = −118.50.
+- If bank reserve cannot cover the maximum possible return for the submitted investment, block before generating an outcome. Never generate a win that cannot be paid.
+
+Undo:
+- Banker-only.
+- Require confirmation and reason.
+- Reverse the exact original financial result.
+- Never reroll or generate a new result.
+- Preserve original transaction and create linked reversal entries.
+- Record banker, timestamp and reason.
+- If later transactions depend on the balance, show dependency impact and require safe reverse-order handling.
+
+============================================================
+12. BUSINESS EVENT AND TAX/PENALTY SIMULATOR
+============================================================
+
+This module is integrated with the shared wallet and ledger.
+
+Fixed deck decisions:
+- Business Event deck: exactly 50 cards.
+- Tax/Penalty deck: exactly 40 cards.
+- Business Event rewards: mixed amounts.
+- Tax/Penalty losses: mixed amounts.
+- Repetition policy: reshuffle and reuse after deck exhaustion.
+- Business Event board spaces: 14, 25, 36 and 37.
+- Tax board spaces: 22, 23 and 38.
+- Business Event cards are positive reward/profit opportunities.
+- Tax/Penalty cards are negative financial effects and should feel meaningfully costly.
+
+Build the full 50-card Business Event catalogue and full 40-card Tax/Penalty catalogue as editable database records. Provide professional, varied card titles, short descriptions and clear financial effects. Ensure reward/penalty amounts are mixed rather than identical. The user has finalized the counts, mixed amount style and reshuffle policy, but has not supplied final amounts for every card. Therefore:
+- Generate sensible initial draft card content and mixed amounts as editable PROPOSED defaults.
+- Clearly label all generated card wording and amounts as proposed/configurable until approved by the banker.
+- Never claim the generated card amounts are user-approved fixed rules.
+- Allow every card's title, description, amount/effect, conditions, enabled status and category to be edited before game start.
+- Allow the banker to review, edit, enable/disable and preview all cards.
+- Require exactly 50 enabled Business Event cards and 40 enabled Tax/Penalty cards at game start unless the banker explicitly changes deck size in an advanced settings workflow and confirms it. Default must remain 50 and 40.
+- Preserve card version and history if edited.
+
+Card draw workflow:
+1. Banker selects player and relevant board space.
+2. App validates the space type.
+3. Draw one card from the correct shuffled deck using secure server-side randomness.
+4. Show card title, description, financial effect and player balance preview.
+5. Require banker confirmation before applying money movement.
+6. Apply effect atomically through the shared ledger.
+7. Save draw, card ID/version, player, game, space, round, timestamp and transaction.
+8. Show animated card reveal and receipt.
+9. No reroll or redraw merely because the banker dislikes the result.
+10. If a deck is exhausted, reshuffle its eligible cards according to the configured repetition policy.
+
+Do not allow a positive reward to create an untracked balance change. Do not allow a tax/penalty to make the player balance negative; if the penalty exceeds available cash, block and present a banker decision workflow such as reduce/modify the card amount or use a separately configured rule. Do not silently create debt.
+
+Card effects should initially support:
+- Direct cash reward.
+- Direct cash penalty.
+- Optional configurable percentage reward/penalty only if explicitly enabled and configured.
+Do not add arbitrary property confiscation, forced transfers or complex special effects unless the banker enables and configures them.
+
+Create a complete card management interface:
+- Deck tabs.
+- Search and filters.
+- Card preview.
+- Edit card.
+- Mixed amount editor.
+- Enabled/disabled status.
+- Shuffle/reshuffle controls.
+- Remaining cards count.
+- Draw history.
+- Deck reset before game start.
+- Rule/version history.
+
+Undo a draw by reversing its exact financial effect and restoring the exact deck/draw state safely, while retaining the original draw and reversal in history. Redo must replay the same recorded card and effect, not draw a new card.
+
+============================================================
+13. UNIVERSAL UNDO AND REDO
+============================================================
+
+Universal undo/redo is required for all successful state-changing actions, including:
+- New game setup and starting balances.
+- Add/deduct money.
+- Property purchase, assignment, sale, sale-back and transfer.
+- Rent collection.
+- Upgrades.
+- Player-to-player transfers.
+- Stock investments and payouts.
+- Business Event rewards.
+- Tax/Penalty charges.
+- Turn and round advancement.
+- Rule changes where safe.
+- Deck draws and reshuffles where safe.
+
+Rules:
+- Banker-only.
+- Every undo requires a confirmation step and a reason.
+- Never delete or overwrite the original record.
+- Use append-only event/ledger records and compensating transactions.
+- Preserve exact original results.
+- Undo must reverse the original effect, not create a new random outcome.
+- Redo must create a new linked record and replay the same approved action/result where applicable.
+- Show action summary, affected player(s), affected balances, property changes and dependency impact before confirming.
+- If later actions depend on the target action, require dependent actions to be undone in reverse chronological order or show a safe cascade preview.
+- Never silently corrupt later balances or ownership.
+- Setup/start-money undo must account for all subsequent dependencies. Disallow unsafe undo or require a fully previewed cascade.
+- Stock undo reverses the exact original investment and result; never reroll.
+- Event/Tax undo restores the exact card and deck state; redo uses the same recorded card.
+- Record original transaction ID, reversal ID, redo link, banker identity, timestamp and reason.
+- Prevent duplicate undo/redo requests with idempotency keys.
+
+============================================================
+14. TURN, ROUND AND BOARD MOVEMENT SUPPORT
+============================================================
+
+Provide optional banker-managed turn tracking:
+- Player order.
+- Current player.
+- Round counter.
+- Advance turn.
+- Go back to previous turn through undo workflow.
+- Record board position 1–48.
+- Record dice or movement result if banker wants it.
+- Record arrival at special spaces.
+- Trigger the correct module shortcut when player lands on an Event, Tax or Stock Exchange space.
+- Do not automatically charge rent, tax or reward without banker review and confirmation.
+- Banker may manually correct a recorded position with an audit reason.
+
+The app supports physical board play. It does not need to simulate or animate a digital token around the board unless that improves usability; never let animation replace the actual board record.
+
+============================================================
+15. FINANCIAL REPORTS, LEADERBOARD AND GAME END
+============================================================
+
+Provide:
+- Leaderboard by net worth.
+- Leaderboard by cash balance.
+- Property count and property value.
+- Stock profit/loss.
+- Total income and expenses.
+- Event rewards and tax losses.
+- Bank balance and reserve.
+- Player transaction statements.
+- Game-wide financial reconciliation.
+- Exportable CSV and printable/PDF summary if feasible.
+- End-game summary with winner and ranking.
+
+Define net worth transparently using configured valuation rules. At minimum show cash and property purchase/valuation value separately; do not silently invent property resale value or upgrade valuation. Show stock result as realized cash already reflected in the wallet, and avoid double-counting it as an additional asset.
+
+============================================================
+16. PREMIUM VISUAL DESIGN AND ANIMATION SYSTEM
+============================================================
+
+Create a distinctive premium visual identity for THIS IS BUSINESS.
+
+Visual direction:
+- Deep navy and royal blue foundations.
+- Metallic gold highlights.
+- Emerald green for gains and success.
+- Refined red for losses, penalties and warnings.
+- Silver/chrome accents.
+- Clean white/cream surfaces for readability.
+- Premium gradients, subtle depth, polished cards and restrained glass effects.
+- Professional typography with clear numeric hierarchy.
+- Luxurious business/finance dashboard, not a childish arcade UI.
+- Keep contrast high and text readable.
+
+Core experience:
+- Elegant animated dashboard load.
+- Smooth page transitions.
+- Responsive side navigation and mobile navigation.
+- Animated counters for balances and statistics (display-only).
+- Subtle chart animations.
+- Hover/press feedback.
+- Modal transitions.
+- Toast notifications.
+- Skeleton loading states.
+- Smooth card draw and stock result reveals.
+- Confetti or tasteful celebration only for meaningful rewards; avoid excessive motion.
+- Clear loading, success, error, empty and offline states.
+- Respect prefers-reduced-motion and provide a reduced-motion mode.
+- Do not animate critical text in a way that reduces readability.
+- Do not use long animations that slow down banking actions.
+
+Performance:
+- Prioritize perceived and actual speed.
+- Use optimized React rendering, memoization where appropriate, code splitting and lazy loading for non-critical modules.
+- Avoid unnecessary re-renders and large animation libraries if lightweight CSS/Framer Motion alternatives suffice.
+- Use CSS transforms and opacity for animations; avoid layout-thrashing animations.
+- Keep charts efficient.
+- Paginate or virtualize long histories.
+- Debounce search fields, not money commits.
+- Use optimistic UI only when it can be safely reconciled with server responses; never optimistically declare a money transaction committed.
+- Show immediate local validation and calculate previews instantly, but server remains authoritative.
+- Cache read-only catalogs safely and invalidate after changes.
+- Add indexes for common database queries.
+- Monitor slow queries and avoid N+1 fetches.
+- Keep initial dashboard bundle lean.
+- Do not trade data correctness or security for speed.
+
+============================================================
+17. APPLICATION NAVIGATION AND REQUIRED SCREENS
+============================================================
+
+Build these screens and working navigation:
+
+1. Banker Login
+2. Home / Game Selector
+3. New Game Setup Wizard
+4. Continue Saved Game
+5. Archived Games
+6. Main Dashboard
+7. Players List
+8. Player Profile
+9. Interactive Board / 48 Spaces
+10. Property Directory
+11. Property Details
+12. Banking / Bank Reserve
+13. Rent Rules Configuration
+14. Upgrade Rules Configuration
+15. Stock Market Simulator
+16. Stock Investment Confirmation
+17. Stock Result Screen
+18. Stock Transaction History
+19. Business Event Deck
+20. Tax/Penalty Deck
+21. Card Catalogue Editor
+22. Card Draw Confirmation / Reveal
+23. Card Draw History
+24. Turn and Round Manager
+25. Financial Ledger
+26. Transaction History
+27. Undo / Redo Centre
+28. Audit Log
+29. Rules / Rulebook
+30. Leaderboard
+31. Reports / Exports
+32. Game Settings
+33. Save / Sync Status
+34. End Game Summary
+
+Every visible control must work. Do not leave dead navigation links or decorative buttons.
+
+============================================================
+18. DATABASE DESIGN AND BACKEND REQUIREMENTS
+============================================================
+
+Design a normalized Supabase PostgreSQL schema. Include migrations, constraints, indexes, RLS policies and server-side functions. Suggested tables (you may refine names and normalization):
+
+- banker_profiles
+- games
+- game_members/players
+- game_settings
+- rule_versions
+- board_spaces
+- property_catalog
+- property_ownership_history
+- property_upgrades
+- rent_rules
+- upgrade_rules
+- bank_accounts
+- transactions
+- ledger_entries
+- transaction_reversals
+- stock_investments
+- event_cards
+- tax_cards
+- card_deck_state
+- card_draw_history
+- game_turns
+- game_snapshots
+- audit_logs
+- idempotency_records
+- exports/backups metadata
+
+Every game-specific record must include game_id directly or through a constrained parent relationship. Use foreign keys and appropriate unique constraints.
+
+Critical constraints:
+- Unique board-space number per board/game.
+- Exactly one board-space record for each number 1–48.
+- Exactly 37 company property catalog records.
+- One active owner per property.
+- No duplicate active stock transaction per idempotency key.
+- Dice values constrained to 1–6.
+- Investment amount greater than zero.
+- No player cash below zero.
+- No invalid negative payout.
+- Ledger debits equal credits for every transaction.
+- Event deck default count 50; tax deck default count 40.
+- All transaction/reversal links valid and game-scoped.
+- Use database transactions for multi-record financial operations.
+- Add indexes on game_id, player_id, created_at, transaction type, status and common filters.
+
+Create secure server-side operations/RPCs for:
+- create_game
+- start_game
+- update_game_settings
+- add_player
+- update_player
+- post_money_adjustment
+- buy_property
+- assign_property
+- transfer_property
+- sell_property
+- collect_rent
+- upgrade_property
+- execute_stock_investment
+- draw_event_card
+- draw_tax_card
+- execute_card_effect
+- undo_transaction
+- redo_transaction
+- advance_turn
+- archive_game
+- restore_game
+- end_game
+- reconcile_ledger
+
+Never trust client-supplied balances, result percentages, random outcomes, bank totals or ownership state. Read authoritative state from the database inside the transaction. Verify game status, banker permission, current balance, reserve, rules and idempotency before applying changes.
+
+Use database NUMERIC or integer minor units for money. Document the chosen scale and rounding. If using NUMERIC, never convert authoritative monetary values to JavaScript Number for calculations; use decimal-safe arithmetic or perform authoritative arithmetic in PostgreSQL.
+
+============================================================
+19. TECHNICAL IMPLEMENTATION GUIDANCE
+============================================================
+
+Preferred stack:
+- React + TypeScript.
+- Modern Vite or framework setup compatible with the Google AI Studio workflow.
+- Tailwind CSS or a similarly maintainable design system.
+- Framer Motion or lightweight CSS transitions for smooth animation.
+- Supabase PostgreSQL, Auth and server-side Edge Functions/RPCs.
+- Chart library chosen for efficient dashboards.
+- Zod or equivalent runtime schema validation.
+- Decimal-safe money arithmetic.
+
+You may select a compatible framework if Google AI Studio's current environment requires it, but explain the choice. Keep architecture modular:
+- app shell and routing
+- authentication
+- game state
+- players
+- board/property management
+- banking/ledger
+- stock simulator
+- event/tax simulator
+- undo/redo
+- reports
+- design system
+- shared validation and money utilities
+- Supabase data access/server functions
+
+Do not put sensitive logic in the browser. Use environment variables. Include .env.example with placeholders only.
+
+============================================================
+20. FAILURE RECOVERY AND DATA INTEGRITY
+============================================================
+
+Handle:
+- Double-clicks.
+- Duplicate network retries.
+- Browser refresh during a transaction.
+- Network disconnect before, during or after submission.
+- Database timeout.
+- Concurrent banker actions from multiple tabs/devices.
+- Stale game state.
+- Insufficient player cash.
+- Insufficient bank reserve.
+- Invalid rules.
+- Failed card draw/effect.
+- Failed undo/redo.
+- Partial UI loading.
+
+Use transaction IDs and idempotency keys. A committed transaction must remain committed even if the UI fails to receive the response. On retry, retrieve the existing result. Do not create a second charge or a second random result.
+
+Use row-level locking or equivalent concurrency control for affected player and bank balances. All balance checks and writes must occur in one atomic database transaction.
+
+Provide a reconciliation tool for the banker to compare account balances with ledger totals. It must report discrepancies and must not silently rewrite history.
+
+============================================================
+21. TESTING AND ACCEPTANCE CRITERIA
+============================================================
+
+Create automated unit, integration and end-to-end tests. Include realistic seed data clearly marked as demo/test only.
+
+Stock tests:
+1. 50 at +20% -> return 60.
+2. 50 at +300% -> return 200.
+3. 50 at −20% -> return 40.
+4. 50 at −100% -> return 0.
+5. Player with 30 tries to invest 50 -> reject with no balance change.
+6. Die value 0 -> reject.
+7. Die value 7 -> reject.
+8. Investment 0 -> reject.
+9. Repeated submit/idempotency key -> exactly one transaction.
+10. Refresh after result -> same result, no new draw.
+11. Banker undo -> exact reversal and audit trail.
+12. 12.35 at +237% -> profit 29.2695 and return 41.6195 before settlement rounding.
+13. Concurrent investment requests cannot overspend player balance.
+14. Insufficient bank reserve blocks before outcome generation.
+15. Network/database failure does not duplicate charge or reroll.
+
+Board/data tests:
+- All 48 numbers exist exactly once.
+- 37 company properties exactly match the names, numbers and prices in this prompt.
+- 4 Event spaces are 14, 25, 36, 37.
+- 3 Tax spaces are 22, 23, 38.
+- 3 Stock Exchange spaces are 24, 47, 48.
+- Space 1 is Start.
+- No additional spaces or companies.
+
+Ledger tests:
+- Every transaction balances.
+- Player and bank balances reconcile.
+- No negative player balance.
+- Every undo has a linked original transaction and reversal.
+- Redo does not erase original history.
+- Cross-game access is denied.
+- Archived games remain intact.
+- New game never overwrites another game.
+
+Event/tax tests:
+- Exactly 50 event cards and 40 tax cards in the default catalogue.
+- Mixed reward and penalty amounts.
+- Deck draw is recorded.
+- Exhaustion triggers configured reshuffle.
+- Refresh after draw returns the same card/result.
+- Undo restores the exact draw state and financial effect.
+- Card changes are versioned.
+- Insufficient player balance is handled without negative cash.
+
+Performance tests:
+- Dashboard interactions feel immediate.
+- Money previews calculate locally without noticeable delay.
+- Database commits show clear pending/confirmed states.
+- Long transaction history remains responsive.
+- Animations stay smooth on common laptop/tablet/mobile devices.
+- Reduced-motion mode works.
+
+Do statistical fairness testing on a large sample of stock outcomes to check the 60/40 category implementation and uniform integer selection. Do not force future outcomes to compensate for sample variation.
+
+============================================================
+22. REQUIRED BUILD SEQUENCE
+============================================================
+
+Do not try to generate a huge untested code dump in one step. Work in a controlled implementation sequence while maintaining the full project specification:
+
+Phase 1: Architecture and foundation
+- Confirm compatible stack.
+- Generate project structure.
+- Build design system and responsive app shell.
+- Configure Supabase client and environment variables.
+- Create schema and migrations.
+- Implement banker authentication and RLS.
+
+Phase 2: Core game and board
+- Seed and validate all 48 spaces and 37 properties.
+- Implement game creation, cloud saving, resume and archive.
+- Implement players, profiles and dashboard.
+
+Phase 3: Financial engine
+- Implement fixed-point/decimal money utilities.
+- Implement bank account, balanced ledger, idempotency and atomic operations.
+- Implement adjustments, transfers and reconciliation.
+
+Phase 4: Properties and rules
+- Implement ownership, purchase, assignment, transfer and sale.
+- Implement custom rent editor and rent collection.
+- Implement proposed editable upgrade defaults and upgrade workflow.
+
+Phase 5: Stock simulator
+- Implement secure server RNG and unbiased sampling.
+- Implement investment flow, dice recording, ledger, history, result reveal and undo.
+- Run all stock tests.
+
+Phase 6: Event and tax decks
+- Generate editable draft catalogues of 50 and 40 cards.
+- Build card editor, shuffle/draw, effects, history, reshuffle and undo.
+- Clearly mark draft card amounts/content as proposed until banker approval.
+
+Phase 7: Universal undo/redo and turn manager
+- Implement dependency-aware reversal and redo.
+- Implement board position, turn and round workflows.
+
+Phase 8: Reports and polish
+- Leaderboard, reports, exports and end-game summary.
+- Add animations, responsive refinements, performance work and accessibility.
+
+Phase 9: QA and handover
+- Run tests.
+- Fix errors.
+- Verify database migrations and RLS.
+- Verify no dead controls.
+- Provide deployment checklist, environment variable guide, Supabase setup guide, backup/restore guide and banker user guide.
+
+At the end of each phase, summarize what is implemented, what is tested, what remains, and any setup action required from the user. Do not claim a feature is complete unless it is actually implemented and tested.
+
+============================================================
+23. FINAL QUALITY GATE
+============================================================
+
+Before declaring the application complete, verify all of the following:
+
+[ ] Banker-only authentication works.
+[ ] Supabase cloud saving and resume work.
+[ ] New games are isolated and never overwrite old games.
+[ ] All 48 board spaces are correct.
+[ ] All 37 company names, numbers and purchase prices match this prompt.
+[ ] Players can have different starting balances.
+[ ] Player profiles and dashboard are live and database-backed.
+[ ] Bank reserve is configurable.
+[ ] All money movements use one shared wallet and balanced ledger.
+[ ] No negative player cash can be created.
+[ ] Rent is custom-configurable and not assumed.
+[ ] Upgrade defaults are proposed, editable and not silently treated as fixed rules.
+[ ] Stock rules are implemented exactly as specified.
+[ ] Dice are recorded only and never affect stock randomness.
+[ ] Stock randomness is cryptographically secure and server-authoritative.
+[ ] Stock outcomes are idempotent and survive refresh.
+[ ] Event deck contains 50 editable draft cards.
+[ ] Tax/Penalty deck contains 40 editable draft cards.
+[ ] Event and tax amounts are mixed and clearly marked proposed until approved.
+[ ] Deck reshuffle works.
+[ ] Universal undo/redo is banker-only, confirmed, reasoned and audited.
+[ ] Undo never deletes history or rerolls random outcomes.
+[ ] Transaction history and audit logs work.
+[ ] Reports and leaderboard use correct calculations.
+[ ] Animations are smooth and do not delay or alter transactions.
+[ ] Responsive layout works on laptop, tablet and phone.
+[ ] Reduced-motion accessibility works.
+[ ] No visible dead buttons, fake features or placeholder transactions remain.
+[ ] Automated tests pass.
+[ ] Setup and deployment documentation is complete.
+
+If any item fails, state the failure honestly and continue fixing it. Do not label a prototype as a finished production application.
+
+FINAL PRODUCT EXPECTATION:
+Deliver a beautiful, premium, fast, animated and genuinely functional THIS IS BUSINESS companion website. It must act as the banker’s reliable central control system for the physical board game, with all modules integrated, one shared wallet, one balanced financial ledger, automatic cloud saving, accurate calculations, secure random outcomes, configurable rules and complete auditability.

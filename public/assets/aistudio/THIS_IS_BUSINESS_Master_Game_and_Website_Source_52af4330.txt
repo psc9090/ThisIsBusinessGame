@@ -1,0 +1,1103 @@
+THIS IS BUSINESS MASTER GAME + WEBSITE SOURCE SPECIFICATION Version: 1.0
+Prepared: 29 December 2026 Purpose: Developer source of truth for the
+physical board game and its digital companion website.
+
+======================================================================
+0. DOCUMENT STATUS AND HOW TO USE THIS FILE
+======================================================================
+
+This document combines: A. FIXED board facts from the uploaded
+Board-Specs.txt. B. FIXED simulator rules explicitly confirmed by the
+game owner. C. PROPOSED CONFIGURABLE gameplay values where the source
+has not yet established a final rule. D. WEBSITE architecture and
+implementation requirements.
+
+STATUS LABELS: [FIXED-SOURCE] = explicitly stated in Board-Specs.txt.
+[FIXED-OWNER] = explicitly confirmed by the game owner in conversation.
+[PROPOSED] = a suggested starting configuration; owner approval is
+required before it becomes a live game rule. [UNDECIDED] = must be
+decided before the related feature is enabled.
+
+IMPORTANT DEVELOPER RULE: Do not silently convert PROPOSED or UNDECIDED
+values into fixed rules. Store configurable game rules in versioned game
+settings. Before a game starts, the banker must be able to review and
+approve them. Once the game starts, lock the active rule version unless
+an authorised administrator makes an explicit, audited change.
+
+This is a fictional board-game economy. It is not a real investment,
+banking, tax, or stock-trading service.
+
+====================================================================== 1.
+GAME IDENTITY AND BOARD OVERVIEW
+======================================================================
+
+Game title: THIS IS BUSINESS Tagline: BUILD YOUR EMPIRE. CONTROL THE
+MARKET. BECOME THE BUSINESS KING.
+
+[FIXED-SOURCE] - Rectangular board. - 48 numbered spaces. - Clockwise
+movement. - Four corner spaces and 44 edge spaces. - Every number from 1
+to 48 appears exactly once. - 37 company properties. - 4 Business Event
+spaces. - 3 Tax spaces. - 3 Stock Exchange spaces. - 1 Start space.
+
+Space count: 37 company properties + 4 Business Events + 3 Tax + 3 Stock
+Exchange + 1 Start = 48 spaces.
+
+[FIXED-OWNER] - Currency: M USD (million US dollars). - Starting player
+money: 300 M USD per player. - Players use one shared banker-operated
+device. - The website must automatically save game progress and allow
+resume. - The website must use the same player wallets across all
+modules. - A player must never have a negative cash balance. - Banker
+can add/deduct money, subject to balance validation. - All financial
+operations must be recorded and reversible through the approved undo
+workflow.
+
+======================================================================
+2. EXACT BOARD MAP — ALL 48 SPACES
+======================================================================
+
+The following sequence is the canonical clockwise space list.
+
+01 - START
+
+USA COMPANY PROPERTIES: 02 - Apple 03 - Microsoft 04 - Google 05 -
+Amazon 06 - NVIDIA 07 - Disney 08 - Netflix 09 - Tesla 10 - Ford 11 -
+Coca-Cola 12 - KFC 13 - NASA Space Ventures
+
+14 - BUSINESS EVENT
+
+INDIA COMPANY PROPERTIES: 15 - Tata Group 16 - Reliance Industries 17 -
+Royal Enfield 18 - T-Series 19 - Paytm 20 - Flipkart 21 - Airtel
+
+22 - TAX 23 - TAX 24 - STOCK EXCHANGE
+
+25 - BUSINESS EVENT
+
+EUROPE AND UK COMPANY PROPERTIES: 26 - Mercedes-Benz 27 - BMW 28 -
+Lamborghini 29 - Adidas 30 - Audi 31 - Gucci 32 - Shell 33 - Rolls-Royce
+34 - Nestlé 35 - Ferrari
+
+36 - BUSINESS EVENT 37 - BUSINESS EVENT 38 - TAX
+
+ASIA EXCLUDING INDIA COMPANY PROPERTIES: 39 - Toyota 40 - Sony 41 - PUBG
+42 - Samsung 43 - Hyundai 44 - Huawei 45 - Xiaomi 46 - Kawasaki
+
+47 - STOCK EXCHANGE 48 - STOCK EXCHANGE
+
+SPACE-TYPE COUNTS: Start: 1 Company: 37 Business Event: 4 (14, 25, 36,
+37) Tax: 3 (22, 23, 38) Stock Exchange: 3 (24, 47, 48)
+
+Developer must seed all spaces with stable space numbers and types. Do
+not create duplicate or missing spaces.
+
+======================================================================
+3. COMPANY PROPERTY CATALOGUE — FIXED PURCHASE PRICES
+======================================================================
+
+All prices below are [FIXED-SOURCE]. Do not alter, round, replace or
+recalculate them. Store currency as M USD.
+
+USA: Space 02 | Apple | Purchase price: 100 M USD Space 03 | Microsoft |
+Purchase price: 95 M USD Space 04 | Google | Purchase price: 110 M USD
+Space 05 | Amazon | Purchase price: 90 M USD Space 06 | NVIDIA |
+Purchase price: 120 M USD Space 07 | Disney | Purchase price: 80 M USD
+Space 08 | Netflix | Purchase price: 65 M USD Space 09 | Tesla |
+Purchase price: 95 M USD Space 10 | Ford | Purchase price: 55 M USD
+Space 11 | Coca-Cola | Purchase price: 60 M USD Space 12 | KFC |
+Purchase price: 45 M USD Space 13 | NASA Space Ventures | Purchase
+price: 180 M USD
+
+INDIA: Space 15 | Tata Group | Purchase price: 85 M USD Space 16 |
+Reliance Industries | Purchase price: 95 M USD Space 17 | Royal Enfield
+| Purchase price: 55 M USD Space 18 | T-Series | Purchase price: 40 M
+USD Space 19 | Paytm | Purchase price: 45 M USD Space 20 | Flipkart |
+Purchase price: 65 M USD Space 21 | Airtel | Purchase price: 60 M USD
+
+EUROPE AND UK: Space 26 | Mercedes-Benz | Purchase price: 90 M USD Space
+27 | BMW | Purchase price: 85 M USD Space 28 | Lamborghini | Purchase
+price: 130 M USD Space 29 | Adidas | Purchase price: 60 M USD Space 30 |
+Audi | Purchase price: 80 M USD Space 31 | Gucci | Purchase price: 100 M
+USD Space 32 | Shell | Purchase price: 75 M USD Space 33 | Rolls-Royce |
+Purchase price: 150 M USD Space 34 | Nestlé | Purchase price: 70 M USD
+Space 35 | Ferrari | Purchase price: 145 M USD
+
+ASIA EXCLUDING INDIA: Space 39 | Toyota | Purchase price: 85 M USD Space
+40 | Sony | Purchase price: 75 M USD Space 41 | PUBG | Purchase price:
+65 M USD Space 42 | Samsung | Purchase price: 100 M USD Space 43 |
+Hyundai | Purchase price: 70 M USD Space 44 | Huawei | Purchase price:
+75 M USD Space 45 | Xiaomi | Purchase price: 65 M USD Space 46 |
+Kawasaki | Purchase price: 60 M USD
+
+SPECIAL NOTE: NASA Space Ventures is a fictional commercial
+space-business property. It does not represent private ownership of
+NASA.
+
+COMPANY PROPERTY RECORD FIELDS: - space_number - company_name - region -
+country - country_flag_code - purchase_price - current_owner_player_id
+(nullable) - ownership_status - purchase_timestamp -
+current_upgrade_level - property_rule_version - created_at / updated_at
+
+Flags and regions: - USA companies: United States flag. - India
+companies: India flag. - Mercedes-Benz, BMW, Adidas, Audi: Germany
+flag. - Lamborghini and Ferrari: Italy flag. - Gucci: Italy flag. -
+Shell: UK flag (as specified by board flag plan if using UK
+association). - Rolls-Royce: UK flag. - Nestlé: Switzerland flag. -
+Toyota, Sony, Kawasaki: Japan flag. - PUBG: South Korea flag. - Samsung:
+South Korea flag. - Hyundai: South Korea flag. - Huawei and Xiaomi:
+China flag. If the game owner chooses a different company-country
+association, that mapping must be reviewed and changed before
+production. The board source lists the national flag designs to use but
+does not individually map every brand to a country in a separate data
+table.
+
+======================================================================
+4. PROPERTY PURCHASE, OWNERSHIP AND TRANSFER
+======================================================================
+
+[FIXED-OWNER REQUIREMENTS] - Banker can assign a property directly to a
+player. - Banker can assign it free or charge a chosen/configured
+amount. - Players may acquire an unowned property by paying its listed
+purchase price, with the banker confirming the purchase. - Purchase
+price is automatically deducted from player cash. - Ownership is
+assigned only after the financial transaction succeeds. - Property
+transfers and sales must be recorded. - Property records must show owner
+and complete ownership history. - No property can have two owners at the
+same time. - Every purchase, assignment, transfer and sale must be
+undoable through the approved reversal workflow.
+
+[PROPOSED DEFAULT PURCHASE WORKFLOW] 1. Banker selects the property. 2.
+System displays company name, space number and fixed purchase price. 3.
+Banker selects buyer. 4. System verifies property is unowned and buyer
+has sufficient cash. 5. Banker confirms. 6. System atomically debits
+buyer and credits bank. 7. System assigns property to buyer. 8. System
+writes ledger, ownership history and audit records.
+
+[UNDECIDED / CONFIGURABLE] - Can a player decline to buy a property
+after landing on it? - Can another player bid for the property? - Can
+the banker auction an unowned property? - Can players sell directly to
+each other? - Can a player sell a property back to the bank? - What is
+the bank buyback percentage? - Are property mortgages allowed?
+Recommended default: disabled. - Are there restrictions on selling a
+property with upgrades?
+
+======================================================================
+5. RENT SYSTEM — PROPOSED CONFIGURATION, NOT FIXED BOARD DATA
+======================================================================
+
+Board-Specs.txt provides company purchase prices but does NOT provide
+rent amounts, rent multipliers or rent rules. The following is a
+suggested configurable starting schedule only. Owner approval is
+required.
+
+PROPOSED RENT MODEL A: Base rent = 10% of the property’s original
+purchase price. If percentage produces a fractional amount, retain four
+decimal places.
+
+PROPOSED UPGRADE RENT MULTIPLIERS: Level 0 (no upgrade): 1.00 x base
+rent Level 1: 1.50 x base rent Level 2: 2.00 x base rent Level 3: 3.00 x
+base rent Level 4: 4.00 x base rent Level 5: 5.00 x base rent
+
+Example only: Apple purchase price = 100 M USD. Proposed base rent at
+10% = 10 M USD. At Level 2, proposed rent = 20 M USD.
+
+PROPOSED RENT PAYMENT WORKFLOW: 1. Player lands on a company owned by
+another player. 2. System identifies owner and calculates rent from
+active rule version. 3. Banker sees payer, recipient, property, formula
+and amount. 4. Banker confirms. 5. System checks payer’s available cash.
+6. System atomically debits visitor and credits property owner. 7.
+Transaction and audit record are saved. 8. Undo can reverse the exact
+transfer.
+
+[UNDECIDED] - Is rent payable when landing on one’s own property?
+Proposed: no. - Is rent payable when property is unowned? Proposed:
+no. - Does a player collect rent while in a penalty/skip-turn state? -
+Is rent doubled for owning all companies in a region? Not defined. - Are
+upgrades attached to the property or player? Recommended: property. -
+What happens if the payer cannot afford rent? Bankruptcy/asset-sale rule
+must be decided; never create a negative balance.
+
+Do not enable rent collection until the owner approves the rent
+schedule.
+
+======================================================================
+6. COMPANY UPGRADES — PROPOSED CONFIGURATION, NOT FIXED BOARD DATA
+======================================================================
+
+The owner requested a combination of default upgrade levels/prices and
+banker customization. No final upgrade prices or benefits have yet been
+provided. This is a proposed draft for approval.
+
+PROPOSED UPGRADE STRUCTURE: Level 0: Original company, no upgrade. Level
+1: Local Expansion. Level 2: Regional Expansion. Level 3: National
+Expansion. Level 4: International Expansion. Level 5: Global Empire.
+
+PROPOSED UPGRADE COST MODEL: Each upgrade step costs 50% of the
+property’s original purchase price. Example for a 100 M USD property:
+Upgrade 0 -> 1: 50 M USD Upgrade 1 -> 2: 50 M USD Upgrade 2 -> 3: 50 M
+USD Upgrade 3 -> 4: 50 M USD Upgrade 4 -> 5: 50 M USD
+
+This is only a suggested default. Banker may configure per-company
+upgrade prices before game start.
+
+PROPOSED BENEFIT MODEL: Level 1: 1.5x base rent. Level 2: 2.0x base
+rent. Level 3: 3.0x base rent. Level 4: 4.0x base rent. Level 5: 5.0x
+base rent.
+
+PROPOSED UPGRADE WORKFLOW: 1. Banker opens player’s property. 2. System
+shows current level, next level, cost and benefit. 3. System checks
+ownership, maximum level and available cash. 4. Banker confirms. 5.
+System deducts upgrade cost and credits bank. 6. System increments level
+and stores upgrade history. 7. System updates rent calculation and
+player net worth according to approved valuation rules. 8. Transaction
+is auditable and undoable.
+
+[UNDECIDED] - Maximum upgrade level (proposed: 5). - Whether all
+companies have identical upgrade costs. - Whether a property can be
+upgraded immediately after purchase. - Whether upgrades can be sold or
+transferred separately. - Whether upgrade value counts fully toward net
+worth. - Whether upgrades can be removed or downgraded.
+
+======================================================================
+7. BUSINESS EVENTS & TAX/PENALTY SIMULATOR
+======================================================================
+
+[FIXED-OWNER] - One website section named “Business Events & Tax
+Simulator”. - Two submodules: A. Business Event Rewards. B. Tax &
+Penalty Generator. - Business Event cards: 50. - Tax/Penalty cards:
+40. - Reward amounts: mixed (some fixed, some randomly selected from
+ranges). - Penalty amounts: mixed (some fixed, some randomly selected
+from ranges). - Repetition: reshuffle only after the full deck is
+used. - Cards and values must be configurable before game start. -
+Business Events are designed as rewards/opportunities. - Tax/Penalty
+cards are designed as costly penalties. - Banker sees the result and
+confirms before money is applied. - Outcomes cannot be secretly rerolled
+or changed after reveal. - Draws and effects are permanently recorded. -
+Deck order and card draw history must be auditable.
+
+BUSINESS EVENT BOARD SPACES: 14, 25, 36, 37. TAX BOARD SPACES: 22, 23,
+38.
+
+DECK RULES: - Each deck is shuffled independently at game start. - Draw
+the next unused card from that deck. - Do not repeat a card until the
+entire deck has been drawn. - When all cards have been used, reshuffle
+the deck and start a new cycle. - Store deck version, shuffle
+identifier, draw index and card ID. - A refresh or duplicate request
+must retrieve the existing draw result. - If an effect is reversed, do
+not silently put the card back into the deck. Reversal of the financial
+effect and deck consumption are separate events. The approved undo
+policy must define whether a card draw itself can be reversed;
+recommended: card draw remains in history, financial effect is reversed,
+and the card is not made available again until next cycle.
+
+CARD AMOUNT MODES: FIXED: the card always pays/charges its displayed
+amount. RANDOM_RANGE: after the card is drawn, server securely selects a
+whole number amount from the card’s inclusive minimum/maximum range.
+Mixed means the deck contains both card types. For RANDOM_RANGE cards,
+the amount is selected once and saved with the draw record. Refresh must
+never generate another amount.
+
+A. BUSINESS EVENT REWARD CATALOGUE — 50 CARDS All amounts below are
+[PROPOSED CONFIGURABLE STARTING VALUES]. All effects are positive
+credits to the selected player.
+
+1.  Major International Contract | FIXED +40 M A company wins a large
+    international supply contract.
+2.  Government Business Grant | RANDOM +20 to +45 M Government support
+    is awarded for business expansion.
+3.  Record Sales Quarter | FIXED +30 M Sales exceed the company’s
+    quarterly target.
+4.  Successful Export Deal | RANDOM +15 to +40 M An export contract
+    brings unexpected revenue.
+5.  Technology Breakthrough | FIXED +50 M A new product or technology
+    creates a financial opportunity.
+6.  Brand of the Year Award | FIXED +25 M The business receives a
+    prestigious commercial award.
+7.  New Corporate Partnership | RANDOM +20 to +50 M A strategic partner
+    contributes a signing payment.
+8.  Large Customer Order | FIXED +35 M A major customer places a large
+    order.
+9.  Successful Product Launch | RANDOM +15 to +45 M A new product launch
+    performs strongly.
+10. Tax Rebate Received | FIXED +20 M A previous eligible payment is
+    refunded as a game reward.
+11. Supply Chain Savings | RANDOM +10 to +30 M Better logistics reduce
+    operating costs.
+12. Patent Licensing Income | FIXED +30 M The company receives a
+    licensing payment.
+13. International Expansion Bonus | RANDOM +25 to +60 M Expansion
+    creates an unexpected financial return.
+14. Investor Confidence Bonus | FIXED +25 M New investor confidence
+    creates a game bonus.
+15. Successful Merger Deal | RANDOM +30 to +70 M A merger agreement
+    produces a financial benefit.
+16. Government Infrastructure Contract | FIXED +45 M The company wins a
+    public infrastructure contract.
+17. Online Sales Boom | RANDOM +15 to +35 M Online demand increases
+    revenue.
+18. Premium Brand Deal | FIXED +40 M A luxury brand collaboration pays a
+    bonus.
+19. New Factory Efficiency | RANDOM +20 to +40 M Production efficiency
+    creates savings.
+20. Renewable Energy Incentive | FIXED +25 M A sustainability incentive
+    is received.
+21. Foreign Market Entry | RANDOM +25 to +55 M A new market opening
+    produces a bonus.
+22. Celebrity Brand Endorsement | FIXED +30 M A major endorsement
+    improves business revenue.
+23. Successful Research Project | RANDOM +20 to +50 M Research creates a
+    valuable commercial result.
+24. Logistics Contract | FIXED +35 M A logistics service contract
+    creates income.
+25. Competitor Exits Market | RANDOM +15 to +45 M The company gains
+    customers from a departing competitor.
+26. Unexpected Dividend | FIXED +20 M The player receives a business
+    dividend reward.
+27. Record-Breaking Production | RANDOM +20 to +45 M Production exceeds
+    the target.
+28. Premium Franchise Deal | FIXED +40 M A franchise agreement creates a
+    signing bonus.
+29. Successful Patent Sale | RANDOM +25 to +60 M Intellectual property
+    is sold for a profit.
+30. Major Sports Sponsorship | FIXED +30 M A sponsorship arrangement
+    creates income.
+31. Tourism Business Boom | RANDOM +15 to +40 M A travel or hospitality
+    business receives a demand bonus.
+32. Strategic Acquisition Bonus | FIXED +50 M A successful acquisition
+    creates a game reward.
+33. New App Goes Viral | RANDOM +10 to +35 M A digital product receives
+    exceptional attention.
+34. Bulk Purchase Agreement | FIXED +35 M A buyer signs a large purchase
+    agreement.
+35. International Award | RANDOM +20 to +50 M The company receives a
+    global recognition bonus.
+36. Warehouse Cost Savings | FIXED +20 M Better inventory management
+    creates savings.
+37. Exclusive Distribution Rights | RANDOM +25 to +55 M The company
+    receives a distribution-rights payment.
+38. Corporate Training Success | FIXED +15 M Improved productivity
+    creates a reward.
+39. Major Infrastructure Upgrade | RANDOM +20 to +45 M Infrastructure
+    investment creates a game bonus.
+40. Strategic Brand Collaboration | FIXED +30 M A brand partnership
+    creates income.
+41. New Market Demand | RANDOM +15 to +50 M Demand rises in a new
+    customer segment.
+42. Successful Business Negotiation | FIXED +25 M A negotiation produces
+    favourable terms.
+43. Valuable Data Licensing Deal | RANDOM +20 to +45 M The company
+    licenses valuable data.
+44. Emergency Supply Contract | FIXED +40 M A customer pays a premium
+    for urgent supply.
+45. Export Incentive | RANDOM +15 to +35 M An export incentive is
+    received.
+46. High-Value Service Renewal | FIXED +30 M A customer renews a large
+    service contract.
+47. Successful Cost Reduction | RANDOM +10 to +30 M A cost-control
+    programme creates savings.
+48. Business Excellence Bonus | FIXED +50 M The company receives a major
+    performance bonus.
+49. New Technology Licence | RANDOM +25 to +60 M A technology licence
+    creates revenue.
+50. Golden Business Opportunity | RANDOM +30 to +80 M A rare high-value
+    opportunity creates a reward.
+
+B. TAX / PENALTY CATALOGUE — 40 CARDS All amounts below are [PROPOSED
+CONFIGURABLE STARTING VALUES]. All effects are negative debits to the
+selected player. No tax/penalty transaction may make cash negative.
+
+1.  Corporate Tax Assessment | FIXED -30 M A standard corporate tax
+    assessment is due.
+2.  Heavy Government Tax | RANDOM 30 to 60 M An additional government
+    tax is imposed.
+3.  Regulatory Compliance Fine | FIXED -40 M The business failed a
+    compliance requirement.
+4.  Property Tax Bill | RANDOM 10 to 25 M A property-related tax is
+    charged.
+5.  Environmental Penalty | FIXED -50 M The company receives an
+    environmental penalty.
+6.  Import Duty Assessment | RANDOM 15 to 35 M Imported goods attract an
+    additional duty.
+7.  Late Tax Filing Fine | FIXED -25 M A tax filing deadline was missed.
+8.  Corporate Audit Adjustment | RANDOM 25 to 55 M An audit identifies
+    additional tax payable.
+9.  Labour Compliance Fine | FIXED -35 M A labour regulation penalty is
+    charged.
+10. Luxury Business Tax | RANDOM 20 to 45 M A special business tax is
+    imposed.
+11. Export Documentation Penalty | FIXED -30 M Export paperwork was
+    incorrectly filed.
+12. Unexpected Government Levy | RANDOM 30 to 70 M A new levy creates an
+    expense.
+13. Safety Regulation Fine | FIXED -45 M A safety requirement was not
+    met.
+14. Infrastructure Usage Tax | RANDOM 15 to 40 M A usage-related
+    government charge is due.
+15. Excess Inventory Tax | FIXED -25 M Excess inventory attracts a tax.
+16. Competition Authority Fine | RANDOM 35 to 75 M A competition
+    regulation penalty is charged.
+17. Financial Reporting Penalty | FIXED -40 M Financial reporting
+    requirements were missed.
+18. Special Corporate Surcharge | RANDOM 25 to 60 M A special surcharge
+    is imposed.
+19. Customs Inspection Duty | FIXED -30 M A customs inspection charge is
+    due.
+20. High-Value Property Tax | RANDOM 20 to 50 M A property tax
+    assessment is charged.
+21. Licensing Renewal Penalty | FIXED -25 M A licence renewal was
+    delayed.
+22. Data Protection Fine | RANDOM 30 to 65 M A data compliance penalty
+    is charged.
+23. Excess Profit Tax | FIXED -50 M An additional profit-based tax is
+    imposed.
+24. Legal Settlement Payment | RANDOM 35 to 80 M A legal settlement
+    creates a payment.
+25. Pollution Control Fine | FIXED -60 M Pollution-control requirements
+    were not met.
+26. Emergency Government Surcharge | RANDOM 20 to 55 M An emergency
+    surcharge is imposed.
+27. Unpaid Duty Recovery | FIXED -35 M Previously unpaid duty is
+    recovered.
+28. Corporate Documentation Fine | RANDOM 15 to 40 M Business documents
+    were incomplete.
+29. Market Conduct Penalty | FIXED -45 M A market conduct violation is
+    penalised.
+30. Special Wealth Assessment | RANDOM 30 to 75 M A wealth-related
+    assessment is charged.
+31. Workplace Safety Penalty | FIXED -40 M A workplace safety violation
+    is penalised.
+32. Transport and Logistics Levy | RANDOM 15 to 45 M A logistics-related
+    levy is charged.
+33. Revenue Declaration Fine | FIXED -55 M Revenue was incorrectly
+    declared.
+34. Government Inspection Charge | RANDOM 20 to 50 M An inspection
+    results in a charge.
+35. Anti-Monopoly Fine | FIXED -70 M A competition-law penalty is
+    imposed.
+36. Special Corporate Tax | RANDOM 35 to 85 M A special corporate tax is
+    charged.
+37. Contract Breach Penalty | FIXED -50 M A business contract was
+    breached.
+38. Emergency Compliance Fine | RANDOM 25 to 65 M An urgent compliance
+    penalty is charged.
+39. Major Regulatory Penalty | FIXED -90 M A major regulatory penalty is
+    imposed.
+40. Severe Government Assessment | RANDOM 50 to 100 M A severe
+    government assessment is charged.
+
+C. SIMULATOR TRANSACTION WORKFLOW BUSINESS EVENT: 1. Player lands on a
+Business Event space. 2. Banker selects the player and confirms the
+board space. 3. Banker presses Draw Business Event. 4. Server checks the
+deck and creates one unique draw record. 5. If the card is RANDOM_RANGE,
+server selects the amount once. 6. Website reveals the card and amount.
+7. Banker confirms the reward. 8. System credits the player and debits
+the bank in one atomic operation. 9. Activity log, transaction ledger
+and card history are updated.
+
+TAX/PENALTY: 1. Player lands on a Tax space. 2. Banker selects the
+player and confirms the board space. 3. Banker presses Generate
+Tax/Penalty. 4. Server draws the next card from the Tax/Penalty deck. 5.
+If RANDOM_RANGE, server selects the amount once. 6. Website reveals the
+penalty. 7. Banker confirms. 8. System checks the player’s available
+cash. 9. System debits player and credits bank atomically. 10. If the
+player cannot pay, stop and invoke the configured insufficient-funds
+rule. Do not silently reduce the amount or create negative cash.
+
+D. CARD ADMINISTRATION Before game start, banker can: - Enable/disable a
+card. - Edit title and description. - Change fixed amount or random
+min/max. - Change category. - Change card effect. - Set a card’s
+rarity/weight only if weighted probability is deliberately enabled and
+clearly shown to the banker. - Restore default catalogue. - Preview
+deck. - See total active cards. - Save a versioned deck configuration.
+
+Default recommendation: every card has equal draw probability within its
+deck. Weighted cards should be disabled unless the owner explicitly
+chooses otherwise. Do not secretly weight rare cards.
+
+======================================================================
+8. STOCK MARKET SIMULATOR — FIXED RULES
+======================================================================
+
+This is NOT a real stock exchange. It is a fictional dice-assisted
+investment simulator. No real stock prices, shares, tickers, share
+limits or live market data are used.
+
+[FIXED-OWNER] - Starting player money: 300 M USD. - Player can invest
+any amount greater than zero up to available cash. - No artificial
+maximum investment limit. - No numerical limit on investment count. -
+Player cannot invest more cash than available. - Two physical six-sided
+dice are used. - Banker/player enters Dice 1 and Dice 2 manually. - Each
+die must be an integer from 1 through 6. - Dice total is recorded but
+does NOT influence outcome. - Every investment is a fresh independent
+random event.
+
+OUTCOME DISTRIBUTION: Profit category: exactly 60%. Loss category:
+exactly 40%.
+
+If PROFIT: - Uniformly select an integer percentage from +20% through
++300%. - Inclusive range. - 281 possible percentages. - Every integer
+percentage has equal probability conditional on profit.
+
+If LOSS: - Uniformly select an integer percentage from -20% through
+-100%. - Inclusive loss magnitude range 20 through 100. - 81 possible
+percentages. - Every integer loss percentage has equal probability
+conditional on loss.
+
+RANDOMNESS: - Use server-side cryptographically secure randomness. - Use
+unbiased integer sampling. - Do not use Math.random() for production
+authoritative outcomes. - Do not use dice values to affect the
+outcome. - Do not favour a player. - No predictable repeating
+sequence. - No player-selected outcome. - No reroll because a result is
+disliked. - Do not force frequencies to match target percentages in a
+short sample. - Log sufficient audit data to replay/verify outcomes.
+Protect seed material from prediction before the outcome; a
+commitment/reveal design may be used.
+
+CALCULATIONS: Profit amount = investment x profit percentage / 100.
+Final return = investment + profit amount.
+
+Loss amount = investment x loss percentage magnitude / 100. Final return
+= investment - loss amount.
+
+Maximum loss = 100% of original investment. Final return can be zero,
+never negative.
+
+EXAMPLES: Investment 50 M, profit +20%: Profit = 10 M; final return = 60
+M.
+
+Investment 50 M, profit +300%: Profit = 150 M; final return = 200 M.
+
+Investment 50 M, loss -20%: Loss = 10 M; final return = 40 M.
+
+Investment 50 M, loss -100%: Loss = 50 M; final return = 0 M.
+
+Investment 12.35 M, profit +237%: Profit = 29.2695 M. Final return =
+41.6195 M before rounding.
+
+MONEY PRECISION: Use fixed-point arithmetic, never binary floating point
+for authoritative balances. Preserve at least four decimal places in M
+USD to support the 12.35 x 237% example. Define a game-wide rounding
+policy before launch. Recommended: store integer units of 0.0001 M USD
+(one ten-thousandth of one million USD), and reject/round only according
+to an explicitly approved policy. The stock formula’s output must be
+represented exactly at this precision for the stated test case.
+
+BANK ACCOUNTING: - Player investment amount moves to bank. - Final
+return moves from bank to player. - Net bank change = investment
+amount - final return. - For a profit, bank pays more than the amount
+received. - For a loss, bank retains the unpaid portion. - Bank must
+have enough available reserve to pay the maximum possible final return
+before an investment is accepted. - Maximum final return is 4x
+investment (investment + 300% profit). - Since bank receives the
+investment, additional reserve needed can be up to 3x the investment. -
+Reserve check must happen before committing the random result. - If
+reserve is insufficient, reject before generating/committing an outcome,
+or follow a clearly configured policy approved before game start. -
+Never generate a winning result that cannot be paid. - Never silently
+create money or record an unpaid win.
+
+INVESTMENT UI: - Player selector. - Investment amount. - Dice 1 input. -
+Dice 2 input. - Auto-calculated dice total. - Available cash display. -
+Validation warning. - Confirmation screen. - Generate Random Result
+button. - Result reveal animation that does not alter/delay outcome
+logic. - Green profit result panel and red loss result panel. - Show
+percentage, invested amount, profit/loss amount, final return, previous
+balance and updated balance.
+
+STOCK TRANSACTION HISTORY: - unique transaction ID - game ID - round
+number if enabled - player ID and name - investment amount - dice 1,
+dice 2 and total - category PROFIT or LOSS - generated percentage -
+profit/loss amount - final return - previous player balance - updated
+player balance - bank balance before and after - timestamp - status -
+idempotency key - RNG audit reference/version
+
+DUPLICATE AND FAILURE SAFETY: - Idempotency key for each submitted
+investment. - Duplicate button clicks create one transaction only. -
+Refresh retrieves existing result. - Network retry retrieves same
+result. - Database transaction must be atomic. - Concurrent investments
+must lock/check player and bank balances. - If the transaction fails
+before commit, no partial debit/credit may remain. - If commit succeeds
+but response is lost, retry returns the committed result. - Never reroll
+due to timeout or refresh.
+
+UNDO: - Administrator-only or approved banker workflow. - Verify
+original transaction. - Record undo request, administrator and reason. -
+Reverse exact player and bank ledger entries. - Mark original
+transaction reversed. - Create linked reversal record. - Do not delete
+original record. - Do not generate a new outcome during reversal. -
+Preserve original dice and random result.
+
+MANDATORY STOCK TESTS: 1. 50 M, profit +20% -> final 60 M. 2. 50 M,
+profit +300% -> final 200 M. 3. 50 M, loss -20% -> final 40 M. 4. 50 M,
+loss -100% -> final 0 M. 5. Player has 30 M, attempts 50 M -> reject, no
+balance change. 6. Dice 0 -> reject. 7. Dice 7 -> reject. 8. Investment
+0 -> reject. 9. Duplicate submission -> one transaction. 10. Refresh
+after success -> same result. 11. Admin undo -> exact reversal and
+audit. 12. 12.35 M x 237% -> profit 29.2695 M; return 41.6195 M before
+rounding. Also test concurrency, network failures, database failures and
+insufficient bank reserve.
+
+STATISTICAL TESTING: - Test 60/40 category distribution over large
+simulated samples. - Test uniformity across 281 profit percentages and
+81 loss percentages. - Statistical tests detect implementation bugs
+only. - Never adjust future results to force sample frequencies.
+
+======================================================================
+9. BANK AND CENTRAL FINANCIAL LEDGER
+======================================================================
+
+One central bank account per game is recommended. Every game has
+isolated bank and player balances.
+
+Bank dashboard: - Opening bank reserve. - Current available reserve. -
+Total received. - Total paid. - Stock simulator net movement. - Event
+rewards paid. - Taxes and penalties received. - Property purchase
+receipts. - Upgrade receipts. - Rent receipts/payments if enabled. -
+Manual banker adjustments. - Outstanding obligations if any. - Complete
+bank ledger.
+
+ACCOUNTING RULE: For every transfer, debit and credit entries must
+balance. For example: - Player pays bank: player cash decreases, bank
+cash increases. - Bank rewards player: bank cash decreases, player cash
+increases. - Player pays another player: payer decreases, recipient
+increases. - Stock investment: record investment transfer to bank and
+final return transfer from bank as separate linked ledger entries.
+
+Use a double-entry ledger or equivalent balanced journal model. Do not
+update balances directly from the browser. All authoritative operations
+must run on the server in atomic database transactions.
+
+BANK RESERVE: - Configurable before game start. - Owner/admin can add
+reserve through a recorded bank funding transaction. - Reserve cannot be
+changed silently. - Insufficient funds must produce a clear error or
+configured policy. - Never allow bank negative balance unless a specific
+approved bank-credit facility is deliberately introduced. Recommended:
+bank cannot be negative.
+
+======================================================================
+10. PLAYER MANAGEMENT AND WALLET
+======================================================================
+
+Player setup: - Player name. - Player number. - Colour/avatar. -
+Starting cash: 300 M USD per player [FIXED-OWNER]. - Status:
+active/eliminated/finished, as applicable. - Current board position. -
+Current turn/round data.
+
+Player profile: - Available cash. - Starting balance. - Properties
+owned. - Total property purchase cost. - Property upgrade levels and
+costs. - Stock investments count. - Total stock amount invested. - Total
+stock profit earned. - Total stock loss suffered. - Net stock result. -
+Business event rewards. - Tax/penalty payments. - Rent income and
+expenses, if enabled. - Total income and expenses. - Net worth. - Full
+transaction history. - Audit/activity timeline.
+
+Banker controls: - Add player before/after game only under configured
+rules. - Remove/deactivate player subject to safeguards. - Add money. -
+Deduct money. - Transfer money. - Assign property. - Correct data
+through audited reversal/correction, not direct deletion.
+
+All player cash is shared across all game modules. No separate stock
+wallet, event wallet or property wallet.
+
+======================================================================
+11. BOARD MOVEMENT AND TURN MANAGEMENT
+======================================================================
+
+Website is operated by one banker on one laptop/tablet/phone while
+players use the physical board.
+
+Recommended board tracker: - Show all 48 spaces. - Show player
+tokens/positions. - Banker enters physical dice results. - Validate dice
+according to approved movement rules. - Calculate destination space. -
+Highlight the destination. - Show action required on that space. -
+Record movement and turn. - Show next player and round. - Allow
+correction only through audited undo.
+
+[UNDECIDED] - Are movement dice always two six-sided dice? - Does
+rolling doubles grant another turn? - What happens when passing Start? -
+What happens when landing exactly on Start? - Does a player receive
+money for passing Start, landing on Start, or both? - Are there
+skip-turn or jail-like mechanics? - What determines round completion? -
+Can players move backwards due to events?
+
+Do not invent movement rewards or doubles rules.
+
+======================================================================
+12. TAX AND EVENT SPACE CONNECTION TO THE BOARD
+======================================================================
+
+When a player lands on: 14, 25, 36, 37 -> open Business Event Simulator.
+22, 23, 38 -> open Tax/Penalty Simulator. 24, 47, 48 -> open Stock
+Market Simulator. 02-13, 15-21, 26-35, 39-46 -> open property action
+panel. 01 -> open Start-space action panel.
+
+The website should identify the destination space and suggest the
+correct module. Banker confirms the action. The system records the
+originating space number in every transaction.
+
+The event deck and tax deck are shared across all players, not separate
+player-specific decks, unless the owner changes this before a game.
+
+======================================================================
+13. UNIVERSAL UNDO / REDO AND AUDIT
+======================================================================
+
+[FIXED-OWNER] Universal undo must cover: - Initial starting money. -
+Banker add/deduct money. - Money transfers. - Property purchase. -
+Property assignment. - Property transfer. - Property sale. - Upgrade. -
+Rent. - Stock investment and payout. - Business Event reward. -
+Tax/penalty payment. - Dice movement. - Turn advancement. - Rule changes
+where safe to reverse.
+
+IMPLEMENTATION: - Use immutable transaction/event records. - Do not
+delete financial history. - Undo creates compensating/reversal
+entries. - Link reversal to original transaction. - Store administrator,
+timestamp, reason and affected entities. - Idempotency prevents double
+reversal. - Reversal must be atomic. - Redo creates a new audited
+operation; it does not erase undo history. - For older actions with
+dependent later actions, show dependencies and require safe reverse
+order or a previewed cascade. - Never silently corrupt subsequent
+balances, property ownership or turns.
+
+[UNDECIDED] - Undo permission: banker only or banker plus explicit
+confirmation. Recommended: banker only, with confirmation and reason for
+high-impact financial reversals. - How to undo a whole game setup after
+many subsequent transactions. Recommended: game rollback/reset workflow
+with preview and audit, not deletion of the original history.
+
+======================================================================
+14. RULEBOOK AND GAME SETTINGS
+======================================================================
+
+Create a Rule Centre with: - Setup and starting cash. - Movement and
+Start rules. - Property purchase rules. - Rent rules. - Upgrade rules. -
+Sale and transfer rules. - Stock simulator rules. - Business Event
+rules. - Tax/penalty rules. - Bank reserve rules. - Bankruptcy rules. -
+Turn and round rules. - Winning conditions. - Undo and correction rules.
+
+Each rule should contain: - Rule title. - Explanation. - Formula if
+applicable. - Example. - Conditions. - Exceptions. - Version. -
+Effective date. - Who changed it and why.
+
+Game settings before start: - Game name. - Players. - Starting cash
+(currently fixed at 300 M USD by owner). - Bank reserve. - Rent table. -
+Upgrade prices and benefits. - Event deck configuration. - Tax deck
+configuration. - Stock simulator settings (fixed probabilities/ranges
+must not be editable). - Turn/movement rules. - Winning formula. -
+Bankruptcy rules. - Undo permissions.
+
+Fixed stock rules must be protected from accidental editing. Any
+attempted change to 60/40, percentage ranges, dice independence or
+investment limits must be rejected unless owner explicitly changes the
+source rule.
+
+======================================================================
+15. LEADERBOARD, NET WORTH AND GAME END
+======================================================================
+
+Leaderboard can show: - Player rank. - Cash balance. - Properties
+owned. - Property valuation. - Upgrade valuation. - Stock
+portfolio/result. - Business event rewards. - Tax/penalty costs. - Total
+net worth. - Income and expense totals. - Biggest profit. - Biggest
+loss.
+
+Net worth formula must be explicitly configured: Cash + approved
+property valuation + approved upgrade valuation + other approved
+assets - liabilities. Do not assume purchase price equals current
+property value unless approved. Do not double-count stock returns
+already included in cash.
+
+[UNDECIDED] - Winner determined by highest cash, highest net worth, or
+another formula? - Are properties valued at purchase price, purchase
+price plus upgrades, or a separate configured value? - Is there a
+time/round limit? - What happens when a player cannot pay a required
+amount? - Can a player be eliminated?
+
+======================================================================
+16. WEBSITE PRODUCT REQUIREMENTS AND NAVIGATION
+======================================================================
+
+The website is a banker-controlled game-management application.
+
+Recommended navigation: 1. Dashboard 2. New Game 3. Continue Saved Game
+4. Players 5. Board Tracker 6. Properties 7. Bank & Finance 8. Stock
+Market Simulator 9. Business Events & Tax Simulator 9a. Business Event
+Rewards 9b. Tax & Penalty Generator 9c. Event and Tax History 9d. Card
+and Rule Management 10. Rules & Rulebook 11. Transactions & Ledger 12.
+Undo / Redo 13. Leaderboard & Analytics 14. Saved Games 15. Game
+Settings 16. Admin / Audit Logs
+
+DASHBOARD: - Current game name/status. - Current player and round. -
+Player cash summary. - Bank reserve. - Properties owned. - Recent
+activity. - Recent financial transactions. - Quick actions. - Warnings
+requiring banker attention.
+
+PLAYER PAGE: - Player identity. - Balance. - Properties. - Upgrades. -
+Stock history. - Event/tax history. - Net worth. - Transactions.
+
+PROPERTY PAGE: - All 37 companies. - Purchase prices. - Ownership. -
+Rent rule. - Upgrade level. - Upgrade history. - Purchase/sale/transfer
+history.
+
+STOCK PAGE: - Investment form. - Dice inputs and total. -
+Confirmation. - Result panel. - Stock history and filters. - Reserve
+status.
+
+EVENT/TAX PAGE: - Separate reward and penalty actions. - Deck remaining
+count. - Draw history. - Card preview. - Configurable catalogue before
+game start. - Result confirmation. - Balance effect preview.
+
+BANK PAGE: - Bank reserve. - Inflow/outflow. - Ledger. - Reconciliation
+warnings.
+
+TRANSACTION PAGE: - Search by player, type, date, amount, board space
+and status. - Show original/reversal links. - Export CSV/PDF if enabled.
+
+RESPONSIVE DESIGN: - Desktop, tablet and mobile. - Banker actions must
+be usable on a tablet. - Large readable monetary figures. - Clear
+confirmation dialogs. - Green for rewards/profit, red for
+losses/penalties, gold/navy premium visual identity. - Do not use
+animations to delay or alter transaction outcomes.
+
+======================================================================
+17. TECHNICAL ARCHITECTURE
+======================================================================
+
+Suggested stack: - Frontend: Next.js + TypeScript. - Styling: Tailwind
+CSS. - Database: PostgreSQL (e.g. Supabase). - Authentication: secure
+banker authentication. - Hosting: Vercel or equivalent. - Server-side
+game logic: TypeScript server actions/API routes or trusted backend
+services. - Automated testing: unit, integration, property-based and
+end-to-end tests.
+
+The owner has not yet confirmed a hosting/provider choice. Stack is a
+recommendation, not an account connection or completed implementation.
+
+DATABASE TABLES (SUGGESTED): - games - game_players - game_settings -
+rule_versions - rule_definitions - board_spaces - company_catalogue -
+property_ownership - property_ownership_history - upgrade_rules -
+company_upgrades - bank_accounts - player_wallets or balance
+projections - ledger_transactions - ledger_entries - stock_investments -
+event_cards - tax_penalty_cards - event_deck_state - tax_deck_state -
+card_draw_history - game_turns - movement_history -
+undo_redo_operations - audit_logs - game_snapshots - idempotency_records
+
+Every game-owned record must include game_id or be securely linked to a
+game. Use foreign keys, constraints and row-level security.
+
+FINANCIAL ENGINE: - One authoritative server-side financial engine. -
+All operations run atomically. - Fixed-point money arithmetic. - No
+direct client balance writes. - Validate game status, player, balance,
+ownership, amount and action. - Use idempotency keys. - Lock rows or use
+serializable/appropriate concurrency controls. - Reconcile materialized
+balances to ledger. - Keep immutable audit records.
+
+RANDOM ENGINE: - Use cryptographically secure server-side random
+generator. - Use unbiased integer sampling. - Keep random outcome
+generation separate from UI. - Store outcome and audit metadata once. -
+Use replay/verification metadata without exposing predictable future
+outcomes. - Do not rely on client-generated randomness.
+
+DATA ISOLATION: - One game must never affect another game. - New Game
+must not overwrite old games. - Completed games remain accessible. -
+Saved games can be resumed. - Backups and recovery snapshots are
+recommended.
+
+======================================================================
+18. SECURITY, RELIABILITY AND ERROR HANDLING
+======================================================================
+
+-   Banker authentication.
+-   Server-side permission checks.
+-   Secure session handling.
+-   Session timeout.
+-   Database row-level security.
+-   Input validation.
+-   Protection against duplicate requests.
+-   Atomic transactions.
+-   Audit logs.
+-   Backups.
+-   Recovery process.
+-   Rate limiting for sensitive actions.
+-   No hidden admin endpoints.
+-   No client-side authority over balances or random results.
+-   No silent failures.
+-   Clear errors for insufficient cash, insufficient bank reserve,
+    unavailable property, invalid dice, invalid amount, duplicate
+    action, or stale game state.
+
+If internet disconnects: - Show pending/unknown status. - Retry using
+the same idempotency key. - Retrieve committed result if it already
+succeeded. - Never generate a second outcome just because the client did
+not receive the first response.
+
+======================================================================
+19. TEST PLAN
+======================================================================
+
+BOARD DATA: - Exactly 48 spaces. - Exactly 37 companies. - Exactly 4
+event spaces. - Exactly 3 tax spaces. - Exactly 3 stock spaces. -
+Exactly 1 Start space. - All company names/prices match this document. -
+No duplicate space numbers.
+
+MONEY: - No negative player balances. - No unexplained bank balance
+changes. - Ledger debit/credit totals balance. - Decimal precision is
+preserved. - Concurrent spending cannot overdraw a player. - Every
+committed operation has an idempotency key and audit record.
+
+PROPERTY: - No duplicate ownership. - Cannot buy already-owned
+property. - Insufficient cash rejects purchase. - Purchase and ownership
+assignment are atomic. - Upgrade eligibility and cost are validated. -
+Undo restores exact previous ownership/level/balance.
+
+EVENT/TAX: - 50 active Business Event cards in default catalogue. - 40
+active Tax/Penalty cards in default catalogue. - Mixed fixed and
+random-range card modes. - Random-range value selected once and
+persisted. - No repeat before deck exhaustion. - Deck reshuffles after
+all cards used. - Duplicate request does not draw another card. - Tax
+cannot create negative player cash. - Event reward and tax payment
+update player and bank together. - Undo reverses exact financial effect.
+
+STOCK: Run all 12 mandatory tests in Section 8. Also test
+high-concurrency investments, network failures, database failures, bank
+reserve insufficiency, duplicate clicks and refresh after success.
+
+UNDO: - Undo is atomic. - Original record remains. - Reversal record
+links to original. - Repeated undo request does not reverse twice. -
+Dependent actions are detected. - Redo is audited. - Undo of random
+outcome never generates a new outcome.
+
+STATISTICAL: - Verify 60/40 outcome category implementation. - Verify
+uniformity of all 281 profit percentages. - Verify uniformity of all 81
+loss percentages. - Tests detect bias; they must not manipulate live
+outcomes.
+
+END-TO-END: - Simulate complete games. - Test save/resume. - Test
+multiple games isolation. - Test banker actions on mobile/tablet. - Test
+recovery after crash and internet interruption.
+
+======================================================================
+20. DEVELOPMENT ROADMAP
+======================================================================
+
+PHASE 1 — FOUNDATION - Confirm platform and hosting. - Create repository
+and application. - Banker login. - Database schema. - Game creation and
+save/resume. - Seed 48 spaces and 37 companies.
+
+PHASE 2 — PLAYER AND FINANCIAL CORE - Player profiles. - 300 M USD
+starting cash. - Bank account. - Double-entry ledger. -
+Add/deduct/transfer money. - Idempotency and atomicity. - Audit log. -
+Basic undo/redo from this phase onward.
+
+PHASE 3 — BOARD TRACKER - Digital 48-space board. - Player positions. -
+Dice entry. - Turn and round tracking after rules are approved. -
+Destination action routing.
+
+PHASE 4 — PROPERTY SYSTEM - Purchase. - Direct assignment. -
+Ownership. - Rent after approval. - Upgrades after approval. - Transfers
+and sales after approval. - Property history and undo.
+
+PHASE 5 — STOCK MARKET SIMULATOR - Fixed 60/40 random engine. - Dice
+input. - Exact calculations. - Bank reserve checks. - Investment
+history. - Undo and audit. - Full test suite.
+
+PHASE 6 — BUSINESS EVENTS & TAX SIMULATOR - Seed 50 reward cards. - Seed
+40 tax/penalty cards. - Shared shuffled decks. - Mixed fixed/random
+amounts. - Banker confirmation. - Bank/player ledger integration. -
+History and undo.
+
+PHASE 7 — RULES AND GAME SETTINGS - Rulebook. - Versioned
+configuration. - Finalise rent, upgrades, taxes, movement, bankruptcy
+and winner rules. - Lock rule version at game start.
+
+PHASE 8 — LEADERBOARD AND REPORTS - Net worth. - Player rankings. - Game
+statistics. - PDF/CSV exports.
+
+PHASE 9 — HARDENING AND DEPLOYMENT - Security review. - Automated
+testing. - Concurrency tests. - Backup and recovery. - Production
+deployment. - Final acceptance test.
+
+Do not claim a feature is complete until implemented and tested.
+
+======================================================================
+21. OPEN DECISIONS — MUST BE APPROVED BEFORE FINAL RULE LOCK
+======================================================================
+
+1.  Rent: Approve or replace the proposed 10% base rent and upgrade
+    multipliers.
+
+2.  Upgrade costs: Approve or replace proposed 50% of original purchase
+    price per level.
+
+3.  Upgrade maximum: Proposed maximum Level 5.
+
+4.  Property transfer/sale: Define player-to-player sale and bank
+    buyback rules.
+
+5.  Start reward: Define whether passing/landing on Start pays money and
+    how much.
+
+6.  Movement: Define doubles, extra turns, movement dice and missed
+    turns.
+
+7.  Tax card insufficient cash: Define whether player can sell assets,
+    pay partial amount, borrow, or enter bankruptcy. No negative balance
+    is permitted.
+
+8.  Rent insufficient cash: Define payment and bankruptcy workflow.
+
+9.  Bankruptcy: Define asset liquidation, player elimination and debt
+    handling.
+
+10. Winner: Define cash vs net worth and final valuation.
+
+11. Bank reserve: Set opening reserve and replenishment rules.
+
+12. Undo permissions: Confirm banker-only and confirmation policy.
+
+13. Platform: Confirm GitHub/Vercel/Supabase, local VS Code, or another
+    platform.
+
+14. Event deck: Confirm equal probability for every active card
+    (recommended).
+
+15. Tax deck: Confirm equal probability for every active card
+    (recommended).
+
+The 50 reward card titles/descriptions and 40 tax/penalty card
+titles/descriptions/amounts in this document are proposed initial
+content. They can be edited before game start and must be versioned.
+
+======================================================================
+22. FINAL SOURCE-OF-TRUTH SUMMARY
+======================================================================
+
+FIXED BOARD: - 48 spaces, clockwise. - 37 companies. - Exact names and
+purchase prices in Section 3. - Event spaces 14, 25, 36, 37. - Tax
+spaces 22, 23, 38. - Stock spaces 24, 47, 48. - Start space 1.
+
+FIXED PLAYER/FINANCE: - Starting player money 300 M USD. - Shared wallet
+across all modules. - No negative player balances. - Banker-controlled
+single-device website. - Automatic saving and resume. - Universal undo
+and audit history.
+
+FIXED STOCK: - 60% profit / 40% loss. - Profit +20% to +300%, all whole
+percentages equally likely. - Loss -20% to -100%, all whole percentages
+equally likely. - Two physical dice entered manually. - Dice total
+recorded only; no effect on random outcome. - No maximum investment
+beyond available player cash. - No investment-count limit. - Secure
+server-side unbiased randomness. - Maximum loss is original
+investment. - Bank reserve must cover valid winning returns. - Exact
+decimal/fixed-point money calculations. - Permanent history and exact
+audited undo.
+
+FIXED EVENT/TAX DECK CHOICES: - 50 Business Event cards. - 40
+Tax/Penalty cards. - Mixed fixed and random-range amounts. - Reshuffle
+only after entire deck has been used. - Configurable before game
+start. - Banker confirmation before applying effects.
+
+NOT YET FIXED: - Rent amounts and rent multipliers. - Upgrade prices and
+benefits. - Property sale/buyback. - Start reward. - Tax and penalty
+final amounts (catalogue values here are proposals). -
+Movement/doubles/extra-turn rules. - Bankruptcy. - Winning formula. -
+Bank opening reserve. - Final hosting platform.
+
+END OF MASTER SOURCE DOCUMENT

@@ -1,0 +1,6 @@
+{
+  "name": "THIS IS BUSINESS",
+  "description": "Banker-operated companion platform for the THIS IS BUSINESS physical board game, featuring a balanced double-entry ledger, 48-space interactive board, stock simulator, event and tax decks, and full undo/redo audit history.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

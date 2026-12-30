@@ -1,0 +1,683 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-obsidian: #020714;
+  --color-midnight: #051029;
+  --color-royal-600: #1d4ed8;
+  --color-royal-500: #2563eb;
+  --color-royal-400: #60a5fa;
+  --color-electric-blue: #38bdf8;
+  --color-indigo-glow: #6366f1;
+  --color-warm-glow: #fb923c;
+  --color-gold-600: #9a6d10;
+  --color-gold-500: #cfa648;
+  --color-gold-400: #e6c068;
+  --color-gold-300: #f3d88e;
+
+  --color-profit: #34d399;
+  --color-loss: #fb7185;
+}
+
+/* ============================================================================
+   DUAL-THEME SEMANTIC DESIGN TOKENS
+   Light Glass (:root)  |  Midnight Blue Glass (.dark — Default)
+   ============================================================================ */
+:root {
+  color-scheme: light;
+  --bg-canvas: #eef4fc;
+  --bg-canvas-deep: #dfeafa;
+  --text-primary: #0b1736;
+  --text-secondary: #2a3e63;
+  --text-muted: #52678d;
+
+  --glass-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.86) 0%, rgba(240, 246, 255, 0.72) 100%);
+  --glass-border: rgba(37, 99, 235, 0.14);
+  --glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 14px 36px -16px rgba(15, 43, 102, 0.16),
+    0 2px 8px -2px rgba(15, 43, 102, 0.06);
+  --glass-hover-border: rgba(37, 99, 235, 0.34);
+  --glass-hover-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 20px 44px -16px rgba(29, 78, 216, 0.22),
+    0 0 0 1px rgba(59, 130, 246, 0.1);
+
+  --glass-subtle-bg: rgba(255, 255, 255, 0.68);
+  --glass-subtle-border: rgba(37, 99, 235, 0.12);
+
+  --glass-nav-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(238, 245, 255, 0.78) 100%);
+  --glass-header-bg: rgba(248, 251, 255, 0.78);
+  --glass-table-head: rgba(235, 243, 255, 0.92);
+  --glass-input-bg: rgba(255, 255, 255, 0.9);
+  --glass-option-bg: #ffffff;
+  --glass-option-text: #0b1736;
+
+  --glass-gold-bg: linear-gradient(145deg, rgba(255, 250, 235, 0.9) 0%, rgba(245, 249, 255, 0.8) 100%);
+  --glass-gold-border: rgba(194, 138, 24, 0.32);
+  --glass-gold-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 14px 36px -16px rgba(161, 98, 7, 0.16);
+
+  --glass-profit-bg: linear-gradient(155deg, rgba(236, 253, 245, 0.9) 0%, rgba(229, 249, 246, 0.78) 100%);
+  --glass-profit-border: rgba(5, 150, 105, 0.28);
+  --glass-profit-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 16px 36px -16px rgba(5, 150, 105, 0.18);
+
+  --glass-loss-bg: linear-gradient(155deg, rgba(255, 241, 242, 0.9) 0%, rgba(253, 238, 245, 0.78) 100%);
+  --glass-loss-border: rgba(225, 29, 72, 0.26);
+  --glass-loss-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 16px 36px -16px rgba(225, 29, 72, 0.16);
+
+  --orb-royal: rgba(59, 130, 246, 0.22);
+  --orb-violet: rgba(129, 140, 248, 0.17);
+  --orb-warm: rgba(251, 146, 60, 0.15);
+  --orb-cyan: rgba(56, 189, 248, 0.18);
+  --sweep-color: rgba(255, 255, 255, 0.45);
+  --dust-color: rgba(37, 99, 235, 0.35);
+
+  --scrollbar-track: rgba(219, 234, 254, 0.5);
+  --scrollbar-thumb: rgba(100, 116, 139, 0.35);
+  --scrollbar-thumb-hover: rgba(37, 99, 235, 0.45);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-canvas: #020817;
+  --bg-canvas-deep: #040d26;
+  --text-primary: #f8fafc;
+  --text-secondary: #d2dcf0;
+  --text-muted: #92a6c7;
+
+  /* Inspired by deep navy & royal-blue glass with subtle purple & warm-orange bottom reflection */
+  --glass-bg: linear-gradient(152deg, rgba(16, 37, 82, 0.56) 0%, rgba(5, 13, 33, 0.72) 100%);
+  --glass-border: rgba(147, 197, 253, 0.18);
+  --glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 18px 44px -18px rgba(0, 0, 0, 0.74);
+  --glass-hover-border: rgba(96, 165, 250, 0.42);
+  --glass-hover-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 22px 48px -18px rgba(0, 0, 0, 0.8),
+    0 0 28px -10px rgba(37, 99, 235, 0.45);
+
+  --glass-subtle-bg: rgba(9, 22, 52, 0.58);
+  --glass-subtle-border: rgba(147, 197, 253, 0.14);
+
+  --glass-nav-bg: linear-gradient(180deg, rgba(5, 13, 34, 0.82) 0%, rgba(3, 9, 24, 0.88) 100%);
+  --glass-header-bg: rgba(4, 11, 30, 0.72);
+  --glass-table-head: rgba(6, 17, 42, 0.94);
+  --glass-input-bg: rgba(4, 12, 32, 0.78);
+  --glass-option-bg: #071330;
+  --glass-option-text: #f1f5f9;
+
+  --glass-gold-bg: linear-gradient(148deg, rgba(44, 34, 15, 0.68) 0%, rgba(8, 17, 38, 0.78) 100%);
+  --glass-gold-border: rgba(230, 192, 104, 0.34);
+  --glass-gold-shadow:
+    inset 0 1px 0 rgba(243, 216, 142, 0.16),
+    0 18px 42px -18px rgba(0, 0, 0, 0.72),
+    0 0 28px -16px rgba(230, 192, 104, 0.38);
+
+  --glass-profit-bg: linear-gradient(155deg, rgba(6, 52, 42, 0.68) 0%, rgba(5, 22, 28, 0.82) 100%);
+  --glass-profit-border: rgba(52, 211, 153, 0.36);
+  --glass-profit-shadow:
+    inset 0 1px 0 rgba(110, 231, 183, 0.14),
+    0 0 38px -16px rgba(16, 185, 129, 0.42);
+
+  --glass-loss-bg: linear-gradient(155deg, rgba(68, 16, 30, 0.68) 0%, rgba(22, 9, 22, 0.84) 100%);
+  --glass-loss-border: rgba(251, 113, 133, 0.36);
+  --glass-loss-shadow:
+    inset 0 1px 0 rgba(253, 164, 175, 0.14),
+    0 0 38px -16px rgba(244, 63, 94, 0.42);
+
+  --orb-royal: rgba(29, 78, 216, 0.52);
+  --orb-violet: rgba(99, 102, 241, 0.28);
+  --orb-warm: rgba(249, 115, 22, 0.24);
+  --orb-cyan: rgba(56, 189, 248, 0.18);
+  --sweep-color: rgba(147, 197, 253, 0.08);
+  --dust-color: rgba(191, 219, 254, 0.5);
+
+  --scrollbar-track: rgba(2, 8, 23, 0.45);
+  --scrollbar-thumb: rgba(148, 163, 184, 0.32);
+  --scrollbar-thumb-hover: rgba(96, 165, 250, 0.52);
+}
+
+/* Smooth cross-fade transition triggered strictly during theme switching */
+html.theme-transitioning,
+html.theme-transitioning body,
+html.theme-transitioning .glass-panel,
+html.theme-transitioning .glass-subtle,
+html.theme-transitioning .glass-gold,
+html.theme-transitioning .glass-profit,
+html.theme-transitioning .glass-loss,
+html.theme-transitioning .glass-nav,
+html.theme-transitioning .glass-header,
+html.theme-transitioning aside,
+html.theme-transitioning header {
+  transition:
+    background-color 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    background 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+  }
+
+  button, a, input, select, textarea, [role="button"] {
+    touch-action: manipulation;
+  }
+
+  select option {
+    background-color: var(--glass-option-bg);
+    color: var(--glass-option-text);
+  }
+
+  input[type="checkbox"] {
+    accent-color: #2563eb;
+    width: 1rem;
+    height: 1rem;
+    cursor: pointer;
+  }
+
+  .dark input[type="checkbox"] {
+    accent-color: #60a5fa;
+  }
+
+  .num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ============================================================================
+   GLASSMORPHISM SURFACES (Dual Theme)
+   ============================================================================ */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-panel-hover {
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel-hover:hover {
+  border-color: var(--glass-hover-border);
+  transform: translateY(-2px);
+  box-shadow: var(--glass-hover-shadow);
+}
+
+.glass-subtle {
+  background: var(--glass-subtle-bg);
+  border: 1px solid var(--glass-subtle-border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.glass-nav {
+  background: var(--glass-nav-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-right: 1px solid var(--glass-border);
+}
+
+.glass-header {
+  background: var(--glass-header-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.glass-table-head {
+  background: var(--glass-table-head);
+}
+
+.glass-input {
+  background: var(--glass-input-bg);
+  border: 1px solid var(--glass-subtle-border);
+  color: var(--text-primary);
+}
+
+.glass-gold {
+  background: var(--glass-gold-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-gold-border);
+  box-shadow: var(--glass-gold-shadow);
+}
+
+.glass-profit {
+  background: var(--glass-profit-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-profit-border);
+  box-shadow: var(--glass-profit-shadow);
+}
+
+.glass-loss {
+  background: var(--glass-loss-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-loss-border);
+  box-shadow: var(--glass-loss-shadow);
+}
+
+/* Lighter blur on compact mobile GPUs for silky 60fps scrolling */
+@media (max-width: 768px) {
+  .glass-panel, .glass-gold, .glass-profit, .glass-loss {
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
+  }
+}
+
+/* ============================================================================
+   ANIMATED AMBIENT BACKGROUND (GPU Compositor Only: transform & opacity)
+   ============================================================================ */
+@keyframes orbDriftA {
+  0%, 100% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(5%, 4%, 0) scale(1.08);
+  }
+}
+
+@keyframes orbDriftB {
+  0%, 100% {
+    transform: translate3d(3%, -3%, 0) scale(1.02);
+  }
+  50% {
+    transform: translate3d(-5%, 5%, 0) scale(0.95);
+  }
+}
+
+@keyframes orbDriftC {
+  0%, 100% {
+    transform: translate3d(-6%, 2%, 0) scale(1);
+    opacity: 0.82;
+  }
+  50% {
+    transform: translate3d(8%, -3%, 0) scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes dustFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.18;
+  }
+  50% {
+    transform: translate3d(10px, -22px, 0);
+    opacity: 0.55;
+  }
+}
+
+.ambient-orb-royal {
+  background: radial-gradient(circle, var(--orb-royal) 0%, transparent 66%);
+  animation: orbDriftA 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.ambient-orb-violet {
+  background: radial-gradient(circle, var(--orb-violet) 0%, transparent 66%);
+  animation: orbDriftB 24s ease-in-out infinite;
+  will-change: transform;
+}
+
+.ambient-orb-warm {
+  background: radial-gradient(ellipse at center, var(--orb-warm) 0%, transparent 68%);
+  animation: orbDriftC 20s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.ambient-orb-cyan {
+  background: radial-gradient(circle, var(--orb-cyan) 0%, transparent 65%);
+  animation: orbDriftB 22s ease-in-out infinite reverse;
+  will-change: transform;
+}
+
+.ambient-particle {
+  background-color: var(--dust-color);
+  animation: dustFloat 12s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* 3D card perspective for Event & Tax reveals */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+/* Ambient shimmer skeleton */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(148, 163, 184, 0.2) 25%,
+    rgba(59, 130, 246, 0.16) 50%,
+    rgba(148, 163, 184, 0.2) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+  border-radius: 0.5rem;
+}
+
+/* ============================================================================
+   ANIMATED OFFICIAL BOARD, SPECIAL SPACES, TOKENS & 3D DICE
+   GPU-composited (transform & opacity) for smooth 60fps across devices
+   ============================================================================ */
+@keyframes goldFramePulse {
+  0%, 100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes boardParticleFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(0.9);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translate3d(4px, -10px, 0) scale(1.15);
+    opacity: 0.85;
+  }
+}
+
+@keyframes spacePulseGold {
+  0%, 100% {
+    box-shadow: inset 0 0 10px rgba(245, 198, 84, 0.35), 0 0 14px rgba(245, 198, 84, 0.45);
+  }
+  50% {
+    box-shadow: inset 0 0 18px rgba(251, 211, 108, 0.65), 0 0 24px rgba(245, 198, 84, 0.78);
+  }
+}
+
+@keyframes spacePulseEvent {
+  0%, 100% {
+    box-shadow: inset 0 0 12px rgba(168, 85, 247, 0.45), 0 0 14px rgba(249, 115, 22, 0.42);
+  }
+  50% {
+    box-shadow: inset 0 0 20px rgba(249, 115, 22, 0.55), 0 0 24px rgba(168, 85, 247, 0.72);
+  }
+}
+
+@keyframes spacePulseTax {
+  0%, 100% {
+    box-shadow: inset 0 0 10px rgba(244, 63, 94, 0.38), 0 0 12px rgba(245, 158, 11, 0.32);
+  }
+  50% {
+    box-shadow: inset 0 0 18px rgba(244, 63, 94, 0.68), 0 0 22px rgba(244, 63, 94, 0.65);
+  }
+}
+
+@keyframes spacePulseStock {
+  0%, 100% {
+    box-shadow: inset 0 0 10px rgba(16, 185, 129, 0.36), 0 0 12px rgba(16, 185, 129, 0.4);
+  }
+  50% {
+    box-shadow: inset 0 0 18px rgba(52, 211, 153, 0.65), 0 0 22px rgba(16, 185, 129, 0.72);
+  }
+}
+
+@keyframes stockTick {
+  0%, 100% {
+    transform: translate3d(0, 1px, 0);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate3d(0, -2.5px, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes selectedSpaceGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 2px rgba(243, 216, 142, 0.95), 0 0 18px rgba(59, 130, 246, 0.75), inset 0 0 14px rgba(255, 255, 255, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 1), 0 0 26px rgba(230, 192, 104, 0.85), inset 0 0 18px rgba(255, 255, 255, 0.35);
+  }
+}
+
+@keyframes tokenHop {
+  0% {
+    transform: translate3d(-50%, -50%, 0) scale(1);
+  }
+  45% {
+    transform: translate3d(-50%, -78%, 0) scale(1.22);
+  }
+  100% {
+    transform: translate3d(-50%, -50%, 0) scale(1);
+  }
+}
+
+@keyframes landingRipple {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+@keyframes dieTumble {
+  0% {
+    transform: perspective(500px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1);
+  }
+  25% {
+    transform: perspective(500px) rotateX(180deg) rotateY(90deg) rotateZ(20deg) scale(1.08);
+  }
+  50% {
+    transform: perspective(500px) rotateX(360deg) rotateY(220deg) rotateZ(-18deg) scale(1.12);
+  }
+  75% {
+    transform: perspective(500px) rotateX(540deg) rotateY(300deg) rotateZ(12deg) scale(1.06);
+  }
+  100% {
+    transform: perspective(500px) rotateX(720deg) rotateY(360deg) rotateZ(0deg) scale(1);
+  }
+}
+
+.board-frame-aura {
+  animation: goldFramePulse 4.5s ease-in-out infinite;
+  will-change: opacity;
+}
+
+.board-sparkle {
+  animation: boardParticleFloat 3.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.special-aura-start {
+  border: 1.5px solid rgba(251, 211, 108, 0.85);
+  animation: spacePulseGold 3.2s ease-in-out infinite;
+}
+
+.special-aura-event {
+  border: 1.5px solid rgba(192, 132, 252, 0.82);
+  animation: spacePulseEvent 3.4s ease-in-out infinite;
+}
+
+.special-aura-tax {
+  border: 1.5px solid rgba(251, 113, 133, 0.82);
+  animation: spacePulseTax 2.8s ease-in-out infinite;
+}
+
+.special-aura-stock {
+  border: 1.5px solid rgba(52, 211, 153, 0.85);
+  animation: spacePulseStock 3.1s ease-in-out infinite;
+}
+
+.stock-tick-arrow {
+  animation: stockTick 1.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.board-space-selected {
+  animation: selectedSpaceGlow 2.2s ease-in-out infinite;
+}
+
+.token-hopping {
+  animation: tokenHop 165ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.landing-ripple {
+  animation: landingRipple 700ms ease-out forwards;
+}
+
+.die-3d-shell {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.die-3d-rolling {
+  animation: dieTumble 760ms cubic-bezier(0.28, 0.08, 0.24, 1) infinite;
+}
+
+@keyframes flagWave {
+  0%, 100% {
+    transform: perspective(180px) rotateY(0deg) skewY(0deg) scale(1);
+  }
+  25% {
+    transform: perspective(180px) rotateY(12deg) skewY(-2deg) scale(1.03);
+  }
+  50% {
+    transform: perspective(180px) rotateY(0deg) skewY(1.2deg) scale(1.01);
+  }
+  75% {
+    transform: perspective(180px) rotateY(-10deg) skewY(-1.5deg) scale(1.03);
+  }
+}
+
+.flag-waving {
+  transform-origin: left center;
+  animation: flagWave 2.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes tokenHop2D {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  45% {
+    transform: translate3d(0, -10px, 0) scale(1.24);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.token-hopping-2d {
+  animation: tokenHop2D 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+/* Crisp custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* Reduced motion support (toggle + OS preference) */
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  html, body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  aside, header, .no-print, .ambient-backdrop {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+  }
+  .glass-panel, .glass-subtle, .glass-gold, .glass-profit, .glass-loss {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+  .dark * {
+    color: #0f172a !important;
+  }
+}

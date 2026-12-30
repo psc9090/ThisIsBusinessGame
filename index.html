@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" class="dark" data-theme="midnight">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>THIS IS BUSINESS — Banker Companion Platform</title>
+    <meta name="description" content="Banker-operated companion platform for the THIS IS BUSINESS physical board game, featuring a balanced double-entry ledger, 48-space interactive board, stock simulator, event and tax decks, and full undo/redo audit history." />
+    <meta property="og:title" content="THIS IS BUSINESS — Banker Companion Platform" />
+    <meta property="og:description" content="Build your empire. Control the market. Become the Business King. Full-stack banker control system with double-entry ledger and cloud-ready Supabase schema." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('tib_theme');
+          var theme = saved === 'light' ? 'light' : 'midnight';
+          var root = document.documentElement;
+          root.setAttribute('data-theme', theme);
+          if (theme === 'midnight') {
+            root.classList.add('dark');
+          } else {
+            root.classList.remove('dark');
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+          document.documentElement.setAttribute('data-theme', 'midnight');
+        }
+      })();
+    </script>
+  </head>
+  <body class="antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
